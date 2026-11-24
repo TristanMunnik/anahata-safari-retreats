@@ -1,7 +1,29 @@
+import About from './components/About.jsx'
+import Contact from './components/Contact.jsx'
+import Destinations from './components/Destinations.jsx'
+import Footer from './components/Footer.jsx'
+import Hero from './components/Hero.jsx'
+import HowItWorks from './components/HowItWorks.jsx'
+import Nav from './components/Nav.jsx'
+import Packages from './components/Packages.jsx'
+import Testimonials from './components/Testimonials.jsx'
+import WhyChooseUs from './components/WhyChooseUs.jsx'
+
 export default function App() {
   return (
-    <main>
-      <h1 className="p-8 text-4xl">Anahata Safari Retreats</h1>
-    </main>
+    <>
+      <Nav />
+      <main id="main" tabIndex={-1} className="focus:outline-none">
+        <Hero />
+        <Destinations />
+        <WhyChooseUs />
+        <Packages />
+        <HowItWorks />
+        <Testimonials />
+        <About />
+        <Contact />
+      </main>
+      <Footer />
+    </>
   )
 }
