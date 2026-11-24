@@ -15,7 +15,8 @@ React 19 + Vite, Tailwind CSS v4 (`@tailwindcss/vite`), lucide-react icons, Vite
 Run test, lint and build before calling anything done.
 
 ## Conventions
-- **All site text and image paths live in `src/data/content.js`.** Components never hard-code copy.
+- **All business copy and image paths live in `src/data/content.js`.** Components never hard-code marketing copy.
+  Interface labels (form labels, button text, screen-reader text, "Best time to travel") may live in the component that uses them.
   Copy comes from the live site word for word. Never invent content. Mark unknowns as `null` with a `// TODO:` comment.
   Components skip `null` fields.
 - **One component per page section** in `src/components/`. Shared pieces live in `src/components/ui/`.
@@ -28,7 +29,8 @@ Run test, lint and build before calling anything done.
   - Every image gets accurate alt text, and decorative icons get `aria-hidden`.
   - Use semantic landmarks with one `h1`.
   - Links that open in a new tab use `rel="noopener noreferrer"`.
-- **Images:** placeholders live in `public/images/`. To swap one, add the real file and update the path in `content.js`.
+- **Images:** placeholders live in `public/images/`, and their alt text starts with "Placeholder for a photo of…" so it stays accurate.
+  To swap one, add the real file, update the path in `content.js` and rewrite the alt text for the real photo.
 
 ## Workflow
 Feature branches (`feature/<name>`), small imperative commits, no attribution lines in commits or PRs.
