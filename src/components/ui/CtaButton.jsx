@@ -17,7 +17,7 @@ export default function CtaButton({ variant = 'primary', className = '' }) {
     >
       <CalendarCheck className="size-4" aria-hidden="true" />
       {site.ctaLabel}
-      <span className="sr-only">(opens in a new tab)</span>
+      <span className="sr-only"> (opens in a new tab)</span>
     </a>
   )
 }

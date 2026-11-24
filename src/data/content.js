@@ -3,7 +3,8 @@
 // and components skip `null` fields.
 //
 // Images are placeholders in /public/images. To use a real photo, add the file there and update
-// `src` below. Then check the alt text still describes the new photo accurately.
+// `src` below. Then remove the 'Placeholder for a photo of' prefix from its alt text and check that the
+// alt text still describes the real photo accurately.
 
 export const site = {
   name: 'Anahata Safari Retreats',
@@ -28,7 +29,7 @@ export const hero = {
     'Experience the serenity and beauty of a safari retreat in East Africa. All-inclusive retreat planning services for yoga teachers and wellness professionals.',
   image: {
     src: '/images/hero-safari-retreat.svg',
-    alt: 'Acacia trees on the open savanna at golden hour in East Africa',
+    alt: 'Placeholder for a photo of acacia trees on the open savanna at golden hour in East Africa',
   },
 }
 
@@ -44,7 +45,7 @@ export const destinations = [
     name: 'Tanzania',
     image: {
       src: '/images/destination-tanzania.svg',
-      alt: 'Wildebeest herds crossing the plains of the Serengeti, Tanzania',
+      alt: 'Placeholder for a photo of wildebeest herds crossing the plains of the Serengeti, Tanzania',
     },
     description:
       'One of Africa’s most beautiful destinations. Tanzania is home to natural highlights, including the great wildebeest migration, Mt. Kilimanjaro, Ngorongoro crater and the Serengeti.',
@@ -66,7 +67,7 @@ export const destinations = [
     name: 'Kenya',
     image: {
       src: '/images/destination-kenya.svg',
-      alt: 'Elephants in Amboseli National Park with Mount Kilimanjaro in the background, Kenya',
+      alt: 'Placeholder for a photo of elephants in Amboseli National Park with Mount Kilimanjaro in the background, Kenya',
     },
     description:
       'Magical Kenya is home to some of the most beautiful reserves and natural parks such as the Masai Mara and offers a number of unique wildlife and cultural experiences.',
@@ -88,7 +89,7 @@ export const destinations = [
     name: 'Uganda',
     image: {
       src: '/images/destination-uganda.svg',
-      alt: 'A mountain gorilla resting in the forest of Bwindi Impenetrable National Park, Uganda',
+      alt: 'Placeholder for a photo of a mountain gorilla resting in the forest of Bwindi Impenetrable National Park, Uganda',
     },
     description:
       'The “Pearl of Africa” is probably one of Africa’s best-kept secrets, famous for its large populations of mountain gorillas, rolling terrain, and plentiful wildlife.',
@@ -110,7 +111,7 @@ export const destinations = [
     name: 'Rwanda',
     image: {
       src: '/images/destination-rwanda.svg',
-      alt: 'Mist over the green rolling hills of Rwanda, the Land of a Thousand Hills',
+      alt: 'Placeholder for a photo of mist over the green rolling hills of Rwanda, the Land of a Thousand Hills',
     },
     description:
       'Rwanda is known as the Land of a Thousand Hills and has many hidden treasures and wildlife encounters to offer, including trekking with the rare mountain gorillas.',
@@ -299,8 +300,8 @@ export const about = {
   ],
   image: {
     src: '/images/about-founders.svg',
-    // TODO: update once the real photo is chosen. The live site's about photo has no description.
-    alt: 'The two founders of Anahata Safari Retreats',
+    // TODO: describe the real photo once it's chosen. The live site's about photo has no description.
+    alt: 'Placeholder for a photo of the two founders of Anahata Safari Retreats',
   },
 }
 

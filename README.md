@@ -71,7 +71,7 @@ docs/intent/               # the feature's intent and design doc
 - **Photos:** the images in `public/images/` are labelled placeholders. To use a real photo:
   1. Add it to `public/images/` (for example `destination-kenya.jpg`).
   2. Update its `src` in `content.js`.
-  3. Check that the `alt` text still describes the new photo.
+  3. Rewrite its `alt` text to describe the real photo (remove the "Placeholder for a photo of" prefix).
 
 ## Key decisions
 
