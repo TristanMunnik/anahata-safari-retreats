@@ -1,16 +1,20 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { navLinks, site } from '../data/content.js'
 import CtaButton from './ui/CtaButton.jsx'
 
 export default function Nav() {
   const [isOpen, setIsOpen] = useState(false)
+  const menuButtonRef = useRef(null)
 
   useEffect(() => {
     if (!isOpen) return
 
     const closeOnEscape = (event) => {
-      if (event.key === 'Escape') setIsOpen(false)
+      if (event.key !== 'Escape') return
+      setIsOpen(false)
+      // Focus would otherwise be lost inside the now-hidden menu.
+      menuButtonRef.current?.focus()
     }
     // Close the mobile menu if the screen grows to the desktop layout.
     const desktop = window.matchMedia?.('(min-width: 1024px)')
@@ -58,6 +62,7 @@ export default function Nav() {
         </div>
 
         <button
+          ref={menuButtonRef}
           type="button"
           className="inline-flex size-11 items-center justify-center rounded-full text-bark hover:bg-linen lg:hidden"
           aria-expanded={isOpen}
@@ -69,7 +74,12 @@ export default function Nav() {
         </button>
       </nav>
 
-      <div id="mobile-menu" hidden={!isOpen} className="border-t border-bark/10 bg-sand px-4 pb-6 lg:hidden">
+      <nav
+        id="mobile-menu"
+        aria-label="Mobile"
+        hidden={!isOpen}
+        className="border-t border-bark/10 bg-sand px-4 pb-6 lg:hidden"
+      >
         <ul className="flex flex-col py-2">
           {navLinks.map((link) => (
             <li key={link.id}>
@@ -84,7 +94,7 @@ export default function Nav() {
           ))}
         </ul>
         <CtaButton className="w-full" />
-      </div>
+      </nav>
     </header>
   )
 }
