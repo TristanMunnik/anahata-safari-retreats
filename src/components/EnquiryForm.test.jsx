@@ -42,7 +42,7 @@ describe('EnquiryForm', () => {
     expect(screen.getByLabelText(/name/i)).not.toHaveAttribute('aria-invalid')
   })
 
-  it('shows a success message and resets the form for a valid enquiry', async () => {
+  it('shows a success message and keeps the typed enquiry for a valid submission', async () => {
     const user = userEvent.setup()
     render(<EnquiryForm />)
 
@@ -55,6 +55,6 @@ describe('EnquiryForm', () => {
 
     expect(screen.getByRole('status')).toHaveTextContent(/thank you/i)
     expect(screen.getByRole('status')).toHaveTextContent(/aren’t sent yet/i)
-    expect(screen.getByLabelText(/name/i)).toHaveValue('')
+    expect(screen.getByLabelText(/message/i)).toHaveValue('A 7-day yoga retreat.')
   })
 })

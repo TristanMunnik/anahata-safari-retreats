@@ -45,7 +45,7 @@ export default function EnquiryForm() {
     }
 
     // TODO: send the enquiry to a form service (e.g. Formspree) once one is chosen.
-    setValues(emptyValues)
+    // Until then, keep what the user typed so they can copy it into an email.
     setStatus('Thank you! Concept preview: enquiries aren’t sent yet, so please book a discovery call or email us.')
   }
 
