@@ -41,6 +41,10 @@ npm install
 npm run dev        # http://localhost:5173
 ```
 
+> **Photos aren't included in this repo.** They're licensed stock images, so they can't be redistributed. A fresh
+> clone runs fine, but photo spots show their alt text instead of an image. With the originals in
+> `photos-original/`, `npm run images` generates the web versions.
+
 | Script | What it does |
 |---|---|
 | `npm run dev` | Start the dev server |

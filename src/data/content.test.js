@@ -13,7 +13,13 @@ import {
 import { existsSync } from 'node:fs'
 import sharp from 'sharp'
 
-const allImages = [site.logo, hero.image, about.image, ...destinations.map((d) => d.image)]
+const photos = [hero.image, about.image, ...destinations.map((d) => d.image)]
+
+// The photos are licensed stock images, so they aren't in the repo. They're generated locally with
+// `npm run images`. On a fresh clone none exist, so only the logo (which is committed) can be checked.
+// Once any photo has been generated, every photo is checked, so a missing or wrong-sized one still fails.
+const photosGenerated = photos.some((p) => existsSync(`public/images/${p.name}-${p.widths[0]}.webp`))
+const allImages = photosGenerated ? [site.logo, ...photos] : [site.logo]
 
 describe('site content', () => {
   it('has the four destinations, each with highlights, best time and trip length', () => {
@@ -67,7 +73,6 @@ describe('site content', () => {
   })
 
   it('describes every photo, with no placeholder alt text left', () => {
-    const photos = [hero.image, about.image, ...destinations.map((d) => d.image)]
     for (const image of photos) {
       expect(image.alt.trim()).not.toBe('')
       expect(image.alt).not.toMatch(/placeholder/i)
