@@ -18,8 +18,8 @@ export const site = {
 export const navLinks = [
   { id: 'destinations', label: 'Destinations' },
   { id: 'why-choose-us', label: 'Why Choose Us' },
-  { id: 'packages', label: 'Packages' },
   { id: 'how-it-works', label: 'How It Works' },
+  { id: 'packages', label: 'Packages' },
   { id: 'testimonials', label: 'Testimonials' },
   { id: 'about', label: 'About' },
   { id: 'contact', label: 'Contact' },

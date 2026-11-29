@@ -26,7 +26,7 @@ function FeatureItem({ feature }) {
 
 export default function Packages() {
   return (
-    <Section id="packages" heading={packagesSection.heading} intro={packagesSection.intro} className="bg-linen">
+    <Section id="packages" heading={packagesSection.heading} intro={packagesSection.intro}>
       <div className="grid items-start gap-8 lg:grid-cols-2">
         {packages.map((pkg) => {
           const isFeatured = Boolean(pkg.badge)
@@ -35,7 +35,7 @@ export default function Packages() {
             <article
               key={pkg.id}
               aria-labelledby={`${pkg.id}-package-name`}
-              className={`relative rounded-3xl bg-sand p-6 sm:p-10 ${
+              className={`relative rounded-3xl bg-linen p-6 sm:p-10 ${
                 isFeatured ? 'ring-2 ring-clay' : 'ring-1 ring-bark/10'
               }`}
             >
