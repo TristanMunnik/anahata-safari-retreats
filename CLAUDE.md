@@ -29,8 +29,12 @@ Run test, lint and build before calling anything done.
   - Every image gets accurate alt text, and decorative icons get `aria-hidden`.
   - Use semantic landmarks with one `h1`.
   - Links that open in a new tab use `rel="noopener noreferrer"`.
-- **Images:** placeholders live in `public/images/`, and their alt text starts with "Placeholder for a photo of…" so it stays accurate.
-  To swap one, add the real file, update the path in `content.js` and rewrite the alt text for the real photo.
+- **Images:**
+  - Originals live in `photos-original/` (git-ignored). Never put originals in `public/`, because Vite ships everything there.
+  - `npm run images` (`scripts/optimize-images.js`) writes WebP files named `<name>-<width>.webp` to `public/images/`.
+  - Render photos with `ResponsiveImage`, passing a `sizes` value that matches the layout. Only the hero gets `priority`.
+  - Image entries in `content.js` are `{ name, widths, width, height, alt }`. Alt text describes what's visible.
+    Don't name places you can't verify from the photo. The logo is decorative (`alt: ''`) because the business name sits next to it.
 
 ## Workflow
 Feature branches (`feature/<name>`), small imperative commits, no attribution lines in commits or PRs.
