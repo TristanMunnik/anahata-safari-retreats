@@ -2,12 +2,14 @@
 // https://anahatasafariretreats.com/ (fetched 2026-11-25). Unknown values are `null` with a TODO,
 // and components skip `null` fields.
 //
-// Images are placeholders in /public/images. To use a real photo, add the file there and update
-// `src` below. Then remove the 'Placeholder for a photo of' prefix from its alt text and check that the
-// alt text still describes the real photo accurately.
+// Images: `name` and `widths` match the files `npm run images` writes to /public/images
+// (e.g. kenya-600.webp). `width` and `height` are the largest file's size. Alt text describes what's
+// visible in each photo. Update it whenever a photo changes.
 
 export const site = {
   name: 'Anahata Safari Retreats',
+  // Shown next to the business name, so its alt text is empty to avoid reading the name twice.
+  logo: { name: 'logo', widths: [96, 192], width: 192, height: 192, alt: '' },
   calendlyUrl: 'https://calendly.com/info-46333',
   ctaLabel: 'Book a free discovery call',
   privacyPolicyUrl: 'https://anahatasafariretreats.com/privacy-policy/',
@@ -28,8 +30,11 @@ export const hero = {
   subheading:
     'Experience the serenity and beauty of a safari retreat in East Africa. All-inclusive retreat planning services for yoga teachers and wellness professionals.',
   image: {
-    src: '/images/hero-safari-retreat.svg',
-    alt: 'Placeholder for a photo of acacia trees on the open savanna at golden hour in East Africa',
+    name: 'hero',
+    widths: [800, 1600],
+    width: 1600,
+    height: 1068,
+    alt: 'A woman in a sun hat sits on a rocky outcrop looking out over acacia trees and the open savanna',
   },
 }
 
@@ -44,8 +49,11 @@ export const destinations = [
     id: 'tanzania',
     name: 'Tanzania',
     image: {
-      src: '/images/destination-tanzania.svg',
-      alt: 'Placeholder for a photo of wildebeest herds crossing the plains of the Serengeti, Tanzania',
+      name: 'tanzania',
+      widths: [600, 1200],
+      width: 1200,
+      height: 800,
+      alt: 'A safari vehicle on a red dirt road beside a herd of zebras, with cloud-covered green hills behind',
     },
     description:
       'One of Africa’s most beautiful destinations. Tanzania is home to natural highlights, including the great wildebeest migration, Mt. Kilimanjaro, Ngorongoro crater and the Serengeti.',
@@ -66,8 +74,11 @@ export const destinations = [
     id: 'kenya',
     name: 'Kenya',
     image: {
-      src: '/images/destination-kenya.svg',
-      alt: 'Placeholder for a photo of elephants in Amboseli National Park with Mount Kilimanjaro in the background, Kenya',
+      name: 'kenya',
+      widths: [600, 1200],
+      width: 1200,
+      height: 849,
+      alt: 'Three giraffes in golden grass with snow-capped Mount Kilimanjaro in the background',
     },
     description:
       'Magical Kenya is home to some of the most beautiful reserves and natural parks such as the Masai Mara and offers a number of unique wildlife and cultural experiences.',
@@ -88,8 +99,11 @@ export const destinations = [
     id: 'uganda',
     name: 'Uganda',
     image: {
-      src: '/images/destination-uganda.svg',
-      alt: 'Placeholder for a photo of a mountain gorilla resting in the forest of Bwindi Impenetrable National Park, Uganda',
+      name: 'uganda',
+      widths: [600, 1200],
+      width: 1200,
+      height: 800,
+      alt: 'A trekker watches a silverback mountain gorilla sitting in dense green forest',
     },
     description:
       'The “Pearl of Africa” is probably one of Africa’s best-kept secrets, famous for its large populations of mountain gorillas, rolling terrain, and plentiful wildlife.',
@@ -110,8 +124,11 @@ export const destinations = [
     id: 'rwanda',
     name: 'Rwanda',
     image: {
-      src: '/images/destination-rwanda.svg',
-      alt: 'Placeholder for a photo of mist over the green rolling hills of Rwanda, the Land of a Thousand Hills',
+      name: 'rwanda',
+      widths: [600, 1200],
+      width: 1200,
+      height: 800,
+      alt: 'A baby mountain gorilla clinging to a thin tree stem in the forest',
     },
     description:
       'Rwanda is known as the Land of a Thousand Hills and has many hidden treasures and wildlife encounters to offer, including trekking with the rare mountain gorillas.',
@@ -299,9 +316,11 @@ export const about = {
     'By mitigating the stress and hassle of not having to deal with the planning, it frees up more space and energy for you to focus on your zone of genius – creating engaging and impactful yoga and wellness offerings for your clients.',
   ],
   image: {
-    src: '/images/about-founders.svg',
-    // TODO: describe the real photo once it's chosen. The live site's about photo has no description.
-    alt: 'Placeholder for a photo of the two founders of Anahata Safari Retreats',
+    name: 'about',
+    widths: [600, 1000],
+    width: 1000,
+    height: 1200,
+    alt: 'A woman meditating cross-legged in the grass at sunset, her hand resting in a mudra',
   },
 }
 

@@ -10,6 +10,10 @@ import {
   testimonials,
   whyChooseUs,
 } from './content.js'
+import { existsSync } from 'node:fs'
+import sharp from 'sharp'
+
+const allImages = [site.logo, hero.image, about.image, ...destinations.map((d) => d.image)]
 
 describe('site content', () => {
   it('has the four destinations, each with highlights, best time and trip length', () => {
@@ -45,11 +49,28 @@ describe('site content', () => {
     expect(testimonials).toHaveLength(3)
   })
 
-  it('gives every image a path in /images and non-empty alt text', () => {
-    const images = [hero.image, about.image, ...destinations.map((d) => d.image)]
-    for (const image of images) {
-      expect(image.src).toMatch(/^\/images\//)
+  it('has a generated file in public/images for every image width', () => {
+    for (const image of allImages) {
+      for (const width of image.widths) {
+        const file = `public/images/${image.name}-${width}.webp`
+        expect(existsSync(file), `missing ${file}. Run npm run images`).toBe(true)
+      }
+    }
+  })
+
+  it('records the real size of the largest file, so the browser reserves the right space', async () => {
+    for (const image of allImages) {
+      const file = `public/images/${image.name}-${Math.max(...image.widths)}.webp`
+      const { width, height } = await sharp(file).metadata()
+      expect({ name: image.name, width: image.width, height: image.height }).toEqual({ name: image.name, width, height })
+    }
+  })
+
+  it('describes every photo, with no placeholder alt text left', () => {
+    const photos = [hero.image, about.image, ...destinations.map((d) => d.image)]
+    for (const image of photos) {
       expect(image.alt.trim()).not.toBe('')
+      expect(image.alt).not.toMatch(/placeholder/i)
     }
   })
 

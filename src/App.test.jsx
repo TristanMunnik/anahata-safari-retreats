@@ -31,10 +31,16 @@ describe('App', () => {
     }
   })
 
-  it('gives every image non-empty alt text', () => {
+  it('gives every image an alt attribute and every photo in the main content a description', () => {
     render(<App />)
+    // The logo sits next to the business name, so it's intentionally decorative (alt="").
     for (const img of document.querySelectorAll('img')) {
-      expect(img.getAttribute('alt')?.trim()).toBeTruthy()
+      expect(img).toHaveAttribute('alt')
+    }
+    const photos = screen.getByRole('main').querySelectorAll('img')
+    expect(photos.length).toBe(6)
+    for (const img of photos) {
+      expect(img.getAttribute('alt').trim()).not.toBe('')
     }
   })
 

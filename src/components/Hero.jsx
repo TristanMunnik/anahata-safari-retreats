@@ -1,5 +1,6 @@
 import { destinations, hero } from '../data/content.js'
 import CtaButton from './ui/CtaButton.jsx'
+import ResponsiveImage from './ui/ResponsiveImage.jsx'
 
 export default function Hero() {
   return (
@@ -21,11 +22,10 @@ export default function Hero() {
           </div>
         </div>
 
-        <img
-          src={hero.image.src}
-          alt={hero.image.alt}
-          width="1600"
-          height="1000"
+        <ResponsiveImage
+          image={hero.image}
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          priority
           className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-xl shadow-bark/10"
         />
       </div>
