@@ -20,3 +20,7 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+# Original full-size photos (web versions live in public/images)
+photos-original/*
+!photos-original/README.md
