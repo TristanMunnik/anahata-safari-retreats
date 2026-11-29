@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8a62"/><stop offset="1" stop-color="#3f4a33"/></linearGradient></defs>
-  <rect width="1200" height="800" fill="url(#g)"/>
-  <circle cx="864" cy="256" r="72" fill="#fbf8f3" opacity="0.35"/>
-  <path d="M0 624 Q 300 544 600 608 T 1200 576 V 800 H 0 Z" fill="#2e2620" opacity="0.25"/>
-  <text x="50%" y="46%" text-anchor="middle" font-family="Georgia, serif" font-size="67" fill="#fbf8f3">Uganda</text>
-  <text x="50%" y="55%" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="#fbf8f3">Placeholder: Mountain gorilla in Bwindi forest (1200×800)</text>
-</svg>

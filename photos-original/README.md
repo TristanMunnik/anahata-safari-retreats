@@ -1,21 +1,26 @@
 # Original photos
 
-Put the full-size original photos here. Git ignores everything in this folder except this README,
-because originals are too large to commit. Resized web versions are saved to `public/images/`.
+Full-size original photos go here. Git ignores everything in this folder except this README,
+because the originals are too large to commit (and some are licensed stock photos).
 
-Rename each photo to the matching name below. Any of .jpg, .jpeg, .png or .webp is fine.
+`npm run images` reads them and writes small WebP versions to `public/images/`, which is what the site loads.
+Which original is used where is set in `scripts/optimize-images.js`.
 
-| Filename | Where it's used | Shape |
-|---|---|---|
-| `hero` | Top of the page, next to the main heading | Landscape |
-| `tanzania` | Tanzania destination card | Landscape |
-| `kenya` | Kenya destination card | Landscape |
-| `uganda` | Uganda destination card | Landscape |
-| `rwanda` | Rwanda destination card | Landscape |
-| `about` | About section (e.g. the two founders) | Portrait |
-| `logo` | Optional: the logo, ideally a .png or .svg with a transparent background | Any |
+| Used for | Original |
+|---|---|
+| Hero | `AdobeStock_294549636.jpeg` |
+| Tanzania | `AdobeStock_235274956.jpeg` |
+| Kenya | `AdobeStock_160605126.jpeg` |
+| Uganda | `AdobeStock_191611521.jpeg` |
+| Rwanda | `AdobeStock_231659491.jpeg` |
+| About (cropped to portrait) | `AdobeStock_246737749.jpeg` |
+| Logo and favicons | `ASR Logo.jpg` |
 
-Also write one line for each photo describing what's in it. This is used for the alt text that
-screen readers read out, e.g. "Elephants walking past Mount Kilimanjaro in Amboseli".
+**Spares, not used yet:**
+- `AdobeStock_193813506.jpeg`: yoga above misty hills
+- `AdobeStock_288288718.jpeg`: acacia at sunset
+- `AdobeStock_292354085.jpeg`: hot-air balloons over a river
+- `AdobeStock_319184773.jpeg`: elephant panorama
+- `Google Forms Image.jpg`: banner crop of the elephant panorama
 
-Spare photos are welcome too. Name them anything and they can be used later.
+To swap a photo, put the new original here, change its `source` in `scripts/optimize-images.js` and run `npm run images`.

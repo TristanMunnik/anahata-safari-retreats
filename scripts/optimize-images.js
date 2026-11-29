@@ -1,0 +1,60 @@
+// Turns the full-size originals in photos-original/ into small WebP files in public/images/.
+// Run with `npm run images` after adding or replacing a photo.
+//
+// Each photo is saved at a few widths so the browser can download the smallest one that still looks
+// sharp (see ResponsiveImage.jsx). sharp drops EXIF metadata by default, so the web copies don't
+// include camera details or GPS location.
+import { mkdir } from 'node:fs/promises'
+import path from 'node:path'
+import sharp from 'sharp'
+
+const SOURCE_DIR = 'photos-original'
+const OUTPUT_DIR = 'public/images'
+const QUALITY = 75
+
+// `name` must match the `name` of the image in src/data/content.js.
+// `crop` (optional) cuts the photo to a new shape first. `aspect` is width / height, and `position`
+// picks which part to keep (e.g. 'left'), so a wide photo can fill a portrait slot without blurring.
+const photos = [
+  { source: 'AdobeStock_294549636.jpeg', name: 'hero', widths: [800, 1600] },
+  { source: 'AdobeStock_235274956.jpeg', name: 'tanzania', widths: [600, 1200] },
+  { source: 'AdobeStock_160605126.jpeg', name: 'kenya', widths: [600, 1200] },
+  { source: 'AdobeStock_191611521.jpeg', name: 'uganda', widths: [600, 1200] },
+  { source: 'AdobeStock_231659491.jpeg', name: 'rwanda', widths: [600, 1200] },
+  {
+    source: 'AdobeStock_246737749.jpeg',
+    name: 'about',
+    widths: [600, 1000],
+    crop: { aspect: 5 / 6, position: 'left' },
+  },
+]
+
+const logo = { source: 'ASR Logo.jpg', name: 'logo', widths: [96, 192] }
+
+async function savePhoto({ source, name, widths, crop }) {
+  const input = path.join(SOURCE_DIR, source)
+
+  for (const width of widths) {
+    const output = path.join(OUTPUT_DIR, `${name}-${width}.webp`)
+    // rotate() applies the camera's orientation before the metadata is dropped.
+    const resize = crop
+      ? { width, height: Math.round(width / crop.aspect), fit: 'cover', position: crop.position }
+      : { width }
+    const info = await sharp(input).rotate().resize(resize).webp({ quality: QUALITY }).toFile(output)
+    console.log(`${output}  ${info.width}x${info.height}  ${Math.round(info.size / 1024)} KB`)
+  }
+}
+
+async function saveFavicons() {
+  const input = path.join(SOURCE_DIR, logo.source)
+  // PNG for favicons because every browser supports it as a tab icon.
+  await sharp(input).resize(32).png().toFile(path.join(OUTPUT_DIR, 'favicon-32.png'))
+  await sharp(input).resize(180).png().toFile(path.join(OUTPUT_DIR, 'apple-touch-icon.png'))
+  console.log('favicons saved')
+}
+
+await mkdir(OUTPUT_DIR, { recursive: true })
+for (const photo of [...photos, logo]) {
+  await savePhoto(photo)
+}
+await saveFavicons()

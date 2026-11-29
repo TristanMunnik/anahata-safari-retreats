@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1200" viewBox="0 0 1000 1200">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8b98a"/><stop offset="1" stop-color="#9c5b3b"/></linearGradient></defs>
-  <rect width="1000" height="1200" fill="url(#g)"/>
-  <circle cx="720" cy="384" r="90" fill="#fbf8f3" opacity="0.35"/>
-  <path d="M0 936 Q 250 816.0000000000001 500 912 T 1000 864 V 1200 H 0 Z" fill="#2e2620" opacity="0.25"/>
-  <text x="50%" y="46%" text-anchor="middle" font-family="Georgia, serif" font-size="56" fill="#fbf8f3">About photo</text>
-  <text x="50%" y="55%" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#fbf8f3">Placeholder: The two founders (1000×1200)</text>
-</svg>
