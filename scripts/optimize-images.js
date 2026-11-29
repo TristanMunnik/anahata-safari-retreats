@@ -45,10 +45,26 @@ async function savePhoto({ source, name, widths, crop }) {
   }
 }
 
+// A white circle on a transparent square. Used as a mask, it keeps only the pixels inside the circle.
+function circleMask(size) {
+  const r = size / 2
+  return Buffer.from(`<svg width="${size}" height="${size}"><circle cx="${r}" cy="${r}" r="${r}" fill="#fff"/></svg>`)
+}
+
 async function saveFavicons() {
   const input = path.join(SOURCE_DIR, logo.source)
-  // PNG for favicons because every browser supports it as a tab icon.
-  await sharp(input).resize(32).png().toFile(path.join(OUTPUT_DIR, 'favicon-32.png'))
+
+  // Round tab icon: PNG because it supports the transparent corners (JPEG doesn't).
+  // 'dest-in' keeps the logo only where the mask is opaque, so the corners become transparent.
+  await sharp(input)
+    .resize(32)
+    .ensureAlpha()
+    .composite([{ input: circleMask(32), blend: 'dest-in' }])
+    .png()
+    .toFile(path.join(OUTPUT_DIR, 'favicon-32.png'))
+
+  // The iPhone home-screen icon stays square: iOS fills transparent corners with black and
+  // applies its own rounded-corner mask anyway.
   await sharp(input).resize(180).png().toFile(path.join(OUTPUT_DIR, 'apple-touch-icon.png'))
   console.log('favicons saved')
 }
