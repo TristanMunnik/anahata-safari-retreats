@@ -16,14 +16,16 @@ and calls to action, in a codebase that's easy to keep improving.
 
 | Problem on the live site | Fix in this redesign |
 |---|---|
-| "Why Choose Us" is five images of text with no alt text, so screen readers and search engines can't read it | Real text: six problem → solution pairs with icons ([screenshot](docs/screenshots/desktop-why-choose-us.png)) |
-| Destination facts, full package features and full testimonials are hidden in pop-ups | Everything is visible on the page with no modals |
+| "Why Choose Us" is five images of text with no alt text, so screen readers and search engines can't read it | Real text: six problem → solution pairs ([screenshot](docs/screenshots/desktop-why-choose-us.png)) |
+| Package features and full testimonials are hidden in pop-ups | Shown directly on the page |
+| Destination pop-ups aren't accessible | Photo-led cards open an accessible `<dialog>`: focus stays inside, Escape and backdrop clicks close it, and focus returns to the card's button |
 | Five competing CTAs ("How it works?", "Tell me more", "Let's Go", "Enquire Now", "Take the next step") | One CTA everywhere: **Book a free discovery call** (Calendly) |
 | No enquiry form, only a newsletter sign-up | Enquiry form (name, email, group size, preferred destination, message) with accessible validation |
 | The Kenya, Uganda and Rwanda photos all have the alt text "Tanzania" | Accurate alt text for every image |
 | The hero copy appears three times, and the How It Works intro repeats copy from other sections | Repeated copy removed |
 
-**Results:** Lighthouse scores 100 for accessibility and 100 for best practices. The page has no horizontal scroll from 320px up.
+**Results:** Lighthouse scores 94 for performance and 100 for accessibility, best practices and SEO, with zero layout
+shift. The page has no horizontal scroll from 320px up.
 
 ## Tech stack
 
@@ -89,6 +91,11 @@ docs/intent/               # the feature's intent and design doc
 - **The form is honest.** It isn't connected to a service yet, so the success message says so rather than pretending
   the enquiry was sent.
 - **No prices.** The business discusses pricing on the discovery call, so packages list features only.
+- **Native `<dialog>` for destination details.** `showModal()` makes the page behind inert and keeps keyboard focus
+  inside, so there's no focus-trap library to maintain. jsdom doesn't implement it, so the tests use a small stand-in
+  (`src/test/setup.js`), and the real behavior was checked in a browser.
+- **A deliberate, non-template look.** Left-aligned headings, full-width photography, a numbered timeline, one featured
+  testimonial and sharp corners, instead of repeated centered headings and identical rounded card grids.
 - **Responsive images.** Each photo comes in two widths with `srcset` and `sizes`, so phones download the small one.
   Every `<img>` has `width` and `height`, so the page never jumps while images load (Lighthouse layout shift: 0).
   The originals totalled about 60 MB, and the whole page now weighs about 460 KB.

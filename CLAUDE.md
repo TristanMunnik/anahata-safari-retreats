@@ -21,7 +21,17 @@ Run test, lint and build before calling anything done.
   Components skip `null` fields.
 - **One component per page section** in `src/components/`. Shared pieces live in `src/components/ui/`.
 - **One call to action:** "Book a free discovery call" via `CtaButton` (Calendly). Don't add competing CTAs.
-- **No pop-ups or modals** for content. Everything is visible on the page.
+- **Pop-ups:** only destination details open in a dialog (`DestinationDialog`, a native `<dialog>` opened with
+  `showModal()`, which returns focus to its "Explore" button when it closes). Each destination's photo, name and
+  description stay visible on the page. No other pop-ups or modals.
+- **Visual style (avoid the generic template look):**
+  - Use `Section` for headings: left-aligned, with no decorative divider.
+    Choose `spacing`, `tone` and `introLayout` from its named options instead of passing padding or color classes.
+  - Corners are `rounded-sm`. Don't combine outline rings with shadows on cards.
+  - Use icons only where they carry meaning (menu, close, contact links). Never as bullet decoration.
+  - Let photos and serif type carry the design. Avoid small uppercase spaced-out labels.
+  - Text must meet WCAG AA contrast. Don't put semi-transparent text (e.g. `text-sand/85`) on colored backgrounds
+    without checking it.
 - **Colors and fonts** come from the `@theme` tokens in `src/index.css`. Don't use raw hex values in components.
 - **Pure logic** (e.g. form validation) lives in `src/utils/` with unit tests.
 - **Tests** sit next to the code (`*.test.jsx`) and query by role or label, as a user would.
