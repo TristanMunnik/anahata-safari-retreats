@@ -25,13 +25,17 @@ Run test, lint and build before calling anything done.
 - **Header and hero layout:**
   - The header is `fixed` and the same size at all times. Phones: one 5rem bar (logo and menu button).
     Desktop: a 7rem centered logo row plus a 3.5rem links row.
-  - It starts transparent (white logo and links) and fades to solid cream (dark logo) gradually as the visitor scrolls
+  - It starts transparent (white logo and links) and fades to a solid tan (`--color-nav` in `index.css`, dark logo and
+    links) gradually as the visitor scrolls
     until the hero headline reaches it (`navSolidity` in `src/utils/navProgress.js`, distance measured from the real
     layout), blurring what passes behind it. Links stay white with a soft shadow until 75% solid (`DARK_TEXT_FROM`),
     then turn dark. The open
     phone menu is always solid. Scroll is read with `useSyncExternalStore`, not state set inside an effect.
   - `--header-height` in `index.css` must match the nav's rows. The full-screen hero pads its content by it,
     and anchor jumps stop short by it.
+  - The hero is wider than other sections and scales with the screen (`heroWidth` in `Hero.jsx`: 70% of the window,
+    at least 75rem). Its text and slide controls share that width, so their side margins match. The controls sit
+    5rem off the bottom so the host's corner badge doesn't cover them.
 - **Scrollbars are hidden** (the owner's choice) with the `no-scrollbar` utility on `html` and the destination dialog.
   Scrolling must still work by wheel, touch and keyboard.
 - **Pop-ups:** only destination details open in a dialog (`DestinationDialog`, a native `<dialog>` opened with

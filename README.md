@@ -134,7 +134,7 @@ docs/intent/               # each feature's intent and design doc
   typed is kept.
 - **No prices.** The business discusses pricing on the discovery call, so packages list features only.
 - **A transparent nav that never changes size.** The fixed header sits over the full-screen hero with a white logo and
-  fades to cream as the visitor scrolls, finishing exactly when the hero headline reaches it (measured from the real
+  fades to a solid tan as the visitor scrolls, finishing exactly when the hero headline reaches it (measured from the real
   layout). Scroll position is read with React's `useSyncExternalStore`, the built-in way to subscribe to something
   outside React. The white and dark transparent logos are generated from the owner's logo by `npm run images`, which
   turns each pixel's darkness into opacity.

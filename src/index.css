@@ -3,7 +3,7 @@
 /* Design tokens: every color and font used on the site is defined here. */
 @theme {
   --color-sand: #f7f1e8;
-  --color-cream: #faefd8; /* the script logo's background, used for the nav */
+  --color-nav: #e9dab9; /* NAVBAR BACKGROUND: change this one line to make the whole nav lighter or darker */
   --color-linen: #fbf8f3;
   --color-clay: #9c5b3b;
   --color-clay-dark: #7e4529;

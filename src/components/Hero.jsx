@@ -5,6 +5,12 @@ import CtaButton from './ui/CtaButton.jsx'
 import ResponsiveImage from './ui/ResponsiveImage.jsx'
 import SlideControls from './ui/SlideControls.jsx'
 
+// The hero is wider than the rest of the page, and its width grows with the screen: 70% of the window on large
+// monitors, but never narrower than 75rem, so laptops use nearly the full width. The text sits at its left edge and
+// the slide controls at its right edge. Both use these same classes, so they stay equally far from the sides.
+const sideMargin = 'px-4 sm:px-6 lg:px-10'
+const heroWidth = 'mx-auto w-full max-w-[max(75rem,70vw)]'
+
 export default function Hero() {
   const count = hero.images.length
   const { current, visited, next, previous, goTo, swipeHandlers } = useSlides(count)
@@ -17,7 +23,7 @@ export default function Hero() {
     <section
       id="top"
       aria-labelledby="hero-heading"
-      className="relative isolate flex min-h-svh items-end overflow-hidden px-4 pb-32 pt-[calc(var(--header-height)+2rem)] sm:px-6 md:items-center md:pb-24"
+      className={`relative isolate flex min-h-svh items-end overflow-hidden pb-40 pt-[calc(var(--header-height)+2rem)] md:items-center md:pb-24 ${sideMargin}`}
       {...swipeHandlers}
     >
       {/* The carousel region covers the hero but ignores the pointer, so the headline and CTA stay clickable.
@@ -48,8 +54,9 @@ export default function Hero() {
           </div>
         ))}
 
-        <div className="pointer-events-auto absolute inset-x-0 bottom-6 px-4 sm:px-6 md:bottom-8">
-          <div className="mx-auto flex max-w-6xl md:justify-end">
+        {/* Raised off the bottom edge, so the host's badge in the bottom-right corner doesn't cover the buttons. */}
+        <div className={`pointer-events-auto absolute inset-x-0 bottom-20 ${sideMargin}`}>
+          <div className={`flex md:justify-end ${heroWidth}`}>
             <SlideControls
               count={count}
               current={current}
@@ -77,7 +84,7 @@ export default function Hero() {
         aria-hidden="true"
       />
 
-      <div className="mx-auto w-full max-w-6xl">
+      <div className={heroWidth}>
         <div className="max-w-2xl">
           <h1 id="hero-heading" className="text-5xl font-semibold leading-[1.02] text-linen sm:text-6xl lg:text-7xl">
             {hero.heading}

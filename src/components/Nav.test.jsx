@@ -71,8 +71,8 @@ describe('Nav', () => {
     scrollTo(300) // 60% solid: still white
     expect(link()).toHaveClass('text-linen')
 
-    scrollTo(400) // 80% solid: dark
-    expect(link()).toHaveClass('text-stone')
+    scrollTo(400) // 80% solid: dark brown
+    expect(link()).toHaveClass('text-bark')
   })
 
   it('is solid whenever the phone menu is open, so the menu is readable', async () => {

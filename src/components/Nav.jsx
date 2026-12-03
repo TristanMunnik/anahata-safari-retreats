@@ -58,9 +58,9 @@ function readSolidity() {
 // - Phones: one 5rem bar with the logo and a menu button.
 // - Desktop (lg+): a 7rem centered logo row plus a 3.5rem links row.
 // These heights must match --header-height in index.css.
-// At the very top it's transparent with a white logo and links. As soon as the visitor scrolls, the cream
+// At the very top it's transparent with a white logo and links. As soon as the visitor scrolls, the tan nav colour
 // background fades in, what's behind the nav blurs and the logos cross-fade. It's fully solid by the time the
-// hero headline reaches it. The links stay white (with a soft shadow) until the background is cream enough for
+// hero headline reaches it. The links stay white (with a soft shadow) until the background is solid enough for
 // dark text to pass contrast (DARK_TEXT_FROM). The open phone menu is always fully solid.
 export default function Nav() {
   const [isOpen, setIsOpen] = useState(false)
@@ -93,21 +93,21 @@ export default function Nav() {
   }, [isOpen])
 
   const closeMenu = () => setIsOpen(false)
-  // While white, the links and icon get a soft dark shadow, so they stay legible as the cream comes in behind them.
-  const linkColor = darkText ? 'text-stone hover:text-clay' : 'text-linen text-shadow-sm text-shadow-bark/60 hover:text-sand'
+  // While white, the links and icon get a soft dark shadow, so they stay legible as the nav colour comes in behind them.
+  const linkColor = darkText ? 'text-bark hover:text-clay-dark' : 'text-linen text-shadow-sm text-shadow-bark/60 hover:text-sand'
   const percent = `${solidity * 100}%`
   // No filter at all until scrolling starts: even blur(0px) makes the browser keep an extra compositing layer.
   const blur = solidity > 0 ? `blur(${solidity * MAX_BLUR_PX}px)` : undefined
 
   return (
     // The background and border follow the scroll directly (no transition), so the fade tracks the visitor's
-    // scrolling. color-mix blends the cream theme color with transparent by the solidity percentage.
+    // scrolling. color-mix blends the nav color (--color-nav in index.css) with transparent by the solidity percentage.
     <header
       id="site-header"
       data-solidity={solidity}
       className="fixed inset-x-0 top-0 z-50 border-b"
       style={{
-        backgroundColor: `color-mix(in srgb, var(--color-cream) ${percent}, transparent)`,
+        backgroundColor: `color-mix(in srgb, var(--color-nav) ${percent}, transparent)`,
         borderColor: `color-mix(in srgb, var(--color-bark) ${solidity * 10}%, transparent)`,
         backdropFilter: blur,
         WebkitBackdropFilter: blur,
@@ -173,7 +173,7 @@ export default function Nav() {
         <ul className="flex flex-col py-2">
           {navLinks.map((link) => (
             <li key={link.id}>
-              <a href={`#${link.id}`} onClick={closeMenu} className="block py-3 text-lg font-medium text-bark hover:text-clay">
+              <a href={`#${link.id}`} onClick={closeMenu} className="block py-3 text-lg font-medium text-bark hover:text-clay-dark">
                 {link.label}
               </a>
             </li>
