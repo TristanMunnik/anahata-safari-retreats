@@ -78,3 +78,11 @@ Status: approved
 
 ## Open questions
 None. The owner asked for this layout and said "whatever you think looks best" for the photo sections.
+
+## Follow-up changes (requested after the first build)
+- **Gradual nav:** instead of switching once the hero has passed, the nav fades from transparent to solid cream
+  in step with scrolling through the hero (`navSolidity` in `src/utils/navProgress.js`, a tested pure function).
+  The logos cross-fade with it.
+  The links switch from white to dark at the halfway point, because at mid-fade neither colour reads well.
+- **Elephant photo:** moved from a standalone photo band to the Contact section's background (decorative, darkened).
+  The enquiry form keeps its solid card. Contact was chosen so photo and plain sections keep alternating down the page.

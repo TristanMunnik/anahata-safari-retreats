@@ -19,7 +19,7 @@ Which original is used where is set in `scripts/optimize-images.js`.
 | About (cropped to portrait) | `AdobeStock_246737749.jpeg` |
 | Round logo (footer) and favicons | `ASR Logo.jpg` |
 | Script logo (nav, white and dark transparent versions) | `screenshot-2026-12-03-154154LOGO.png`: a 225×105 screenshot from the old site. Replace it with the original logo file for sharper results (a transparent PNG or SVG can skip the background-removal step). |
-| Photo band (between Destinations and Why Choose Us) | `AdobeStock_319184773.jpeg` (elephant panorama) |
+| Contact background | `AdobeStock_319184773.jpeg` (elephant panorama) |
 | How It Works background | `AdobeStock_193813506.jpeg` (yoga above misty hills) |
 | Testimonials background | `unsplash-golden-savanna-david-clode.jpg`: free under the [Unsplash License](https://unsplash.com/license), from [this photo page](https://unsplash.com/photos/acacia-trees-on-golden-savanna-92MgFhlWD-8) |
 

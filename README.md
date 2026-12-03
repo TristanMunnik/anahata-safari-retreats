@@ -92,7 +92,7 @@ docs/intent/               # the feature's intent and design doc
   the enquiry was sent.
 - **No prices.** The business discusses pricing on the discovery call, so packages list features only.
 - **A transparent nav that never changes size.** The fixed header sits over the full-screen hero with a white logo,
-  then turns cream with a dark logo once the hero has scrolled behind it. Scroll position is read with React's
+  then fades to cream with a dark logo gradually as the visitor scrolls through the hero. Scroll position is read with React's
   `useSyncExternalStore`, the built-in way to subscribe to something outside React. The two transparent logo
   versions are generated from the original's beige-box screenshot by `npm run images`, which turns each pixel's
   darkness into opacity.
@@ -124,7 +124,7 @@ docs/intent/               # the feature's intent and design doc
   by Catherine Merlin on Unsplash ([Unsplash License](https://unsplash.com/license)).
 - Testimonials background: [Acacia trees on golden savanna](https://unsplash.com/photos/acacia-trees-on-golden-savanna-92MgFhlWD-8)
   by David Clode on Unsplash ([Unsplash License](https://unsplash.com/license)).
-- Hero slides 2–4, the photo band, the How It Works background, and the destination and About photos: licensed stock
+- Hero slides 2–4, the How It Works and Contact backgrounds, and the destination and About photos: licensed stock
   images supplied by the business, not included in this repo.
 
 ## How this was built

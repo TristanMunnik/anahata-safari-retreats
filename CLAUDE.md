@@ -25,8 +25,9 @@ Run test, lint and build before calling anything done.
 - **Header and hero layout:**
   - The header is `fixed` and the same size at all times. Phones: one 5rem bar (logo and menu button).
     Desktop: a 7rem centered logo row plus a 3.5rem links row.
-  - It's transparent (white logo and links) while the hero is behind it, and solid cream (dark logo) once the hero
-    has scrolled past or while the phone menu is open. Scroll is read with `useSyncExternalStore`, not state set inside an effect.
+  - It starts transparent (white logo and links) and fades to solid cream (dark logo) gradually as the visitor scrolls
+    through the hero (`navSolidity` in `src/utils/navProgress.js`). Links switch to dark at the halfway point. The open
+    phone menu is always solid. Scroll is read with `useSyncExternalStore`, not state set inside an effect.
   - `--header-height` in `index.css` must match the nav's rows. The full-screen hero pads its content by it,
     and anchor jumps stop short by it.
 - **Scrollbars are hidden** (the owner's choice) with the `no-scrollbar` utility on `html` and the destination dialog.
@@ -63,9 +64,9 @@ Run test, lint and build before calling anything done.
     `alt=''` so the name is read once.
     The round footer logo (`site.logo`) sits next to the name, so it's decorative (`alt: ''`).
   - What's committed: logos (`logo-*`), favicons and free-licensed photos (`hero-*`, `free-*`). Licensed stock
-    photos (`slide-*`, `band-*`, `bg-*`, destinations, About) are git-ignored. Name new images so `.gitignore`
+    photos (`slide-*`, `bg-*`, destinations, About) are git-ignored. Name new images so `.gitignore`
     sorts them correctly: free-licensed photos get `free-*`.
-  - Full-width photos: use `Section`'s `background` prop for photos behind text, or `PhotoBand` for a photo strip.
+  - Full-width photos: use `Section`'s `background` prop (a decorative photo behind the section's text).
 - **Sliders:** build them on `useSlides` and `SlideControls`. No autoplay. Hidden slides are `aria-hidden`, and `inert`
   if they could contain anything focusable. Swipes count only when mostly sideways and made with one finger.
   Name a slider "carousel" with `aria-roledescription`. Make it a `group` if it's inside a section that's already a region.
