@@ -18,11 +18,12 @@ Which original is used where is set in `scripts/optimize-images.js`.
 | Rwanda | `AdobeStock_231659491.jpeg` |
 | About (cropped to portrait) | `AdobeStock_246737749.jpeg` |
 | Round logo (footer) and favicons | `ASR Logo.jpg` |
-| Script logo (nav) | `screenshot-2026-12-03-154154LOGO.png`: a 225×105 screenshot from the old site. Replace it with the original logo file for sharper results. |
+| Script logo (nav, white and dark transparent versions) | `screenshot-2026-12-03-154154LOGO.png`: a 225×105 screenshot from the old site. Replace it with the original logo file for sharper results (a transparent PNG or SVG can skip the background-removal step). |
+| Contact background | `AdobeStock_319184773.jpeg` (elephant panorama) |
+| How It Works background | `AdobeStock_193813506.jpeg` (yoga above misty hills) |
+| Testimonials background | `unsplash-golden-savanna-david-clode.jpg`: free under the [Unsplash License](https://unsplash.com/license), from [this photo page](https://unsplash.com/photos/acacia-trees-on-golden-savanna-92MgFhlWD-8) |
 
 **Spares, not used yet:**
-- `AdobeStock_193813506.jpeg`: yoga above misty hills
-- `AdobeStock_319184773.jpeg`: elephant panorama
 - `Google Forms Image.jpg`: banner crop of the elephant panorama
 
 To swap a photo, put the new original here, change its `source` in `scripts/optimize-images.js` and run `npm run images`.

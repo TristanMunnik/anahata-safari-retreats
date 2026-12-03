@@ -15,7 +15,8 @@ export default function Testimonials() {
       introLayout="below"
       tone="dark"
       spacing="loose"
-      className="bg-olive"
+      background={testimonialsSection.background}
+      overlay="bark"
     >
       {/* A group, not a region: the section around it is already a region named "Testimonials". */}
       <div role="group" aria-roledescription="carousel" aria-label="Testimonials" {...swipeHandlers}>

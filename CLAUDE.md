@@ -23,10 +23,15 @@ Run test, lint and build before calling anything done.
 - **One call to action:** "Book a free discovery call" via `CtaButton` (Calendly). Don't add competing CTAs.
   The desktop nav has no CTA. The phone menu keeps one.
 - **Header and hero layout:**
-  - Phones: one sticky bar (logo and menu button).
-  - Desktop: a centered logo row that scrolls away, then a sticky links row.
-  - The heights live in `--header-height` and `--sticky-height` in `index.css`. Update them whenever a nav row's
-    height changes. The hero uses `--header-height` to fill the rest of the screen, and anchor jumps use `--sticky-height`.
+  - The header is `fixed` and the same size at all times. Phones: one 5rem bar (logo and menu button).
+    Desktop: a 7rem centered logo row plus a 3.5rem links row.
+  - It starts transparent (white logo and links) and fades to solid cream (dark logo) gradually as the visitor scrolls
+    until the hero headline reaches it (`navSolidity` in `src/utils/navProgress.js`, distance measured from the real
+    layout), blurring what passes behind it. Links stay white with a soft shadow until 75% solid (`DARK_TEXT_FROM`),
+    then turn dark. The open
+    phone menu is always solid. Scroll is read with `useSyncExternalStore`, not state set inside an effect.
+  - `--header-height` in `index.css` must match the nav's rows. The full-screen hero pads its content by it,
+    and anchor jumps stop short by it.
 - **Scrollbars are hidden** (the owner's choice) with the `no-scrollbar` utility on `html` and the destination dialog.
   Scrolling must still work by wheel, touch and keyboard.
 - **Pop-ups:** only destination details open in a dialog (`DestinationDialog`, a native `<dialog>` opened with
@@ -44,7 +49,10 @@ Run test, lint and build before calling anything done.
 - **Pure logic** (e.g. form validation) lives in `src/utils/` with unit tests.
 - **Tests** sit next to the code (`*.test.jsx`) and query by role or label, as a user would.
 - **Accessibility:**
-  - Every image gets accurate alt text, and decorative icons get `aria-hidden`.
+  - Every image gets accurate alt text, and decorative icons get `aria-hidden`. Photos used only as backgrounds
+    behind text are decorative: mark them `decorative: true` with `alt: ''` in `content.js`.
+  - Text over a photo needs an overlay at least 75% dark (`Section`'s `overlay` options) and fully opaque light text.
+    Lighthouse can't measure contrast over images, so check those by eye.
   - Use semantic landmarks with one `h1`.
   - Links that open in a new tab use `rel="noopener noreferrer"`.
 - **Images:**
@@ -53,10 +61,14 @@ Run test, lint and build before calling anything done.
   - Render photos with `ResponsiveImage`, passing a `sizes` value that matches the layout. Only the first hero slide gets `priority`.
   - Image entries in `content.js` are `{ name, widths, width, height, alt }`. Alt text describes what's visible.
     Don't name places you can't verify from the photo.
-  - Logos: the nav's script logo (`site.scriptLogo`) *is* the business name, so its alt text is "Anahata Safari Retreats".
+  - Logos: the nav's script logo (`site.scriptLogos.light`, white, over the hero) *is* the business name, so its alt
+    text is "Anahata Safari Retreats". Its dark twin (`site.scriptLogos.dark`, on the cream nav) is rendered with
+    `alt=''` so the name is read once.
     The round footer logo (`site.logo`) sits next to the name, so it's decorative (`alt: ''`).
-  - What's committed: logos, favicons and free-licensed photos (the Unsplash hero, `hero-*`). Licensed stock photos
-    (`slide-*`, destinations, About) are git-ignored. Name new stock images so `.gitignore` excludes them.
+  - What's committed: logos (`logo-*`), favicons and free-licensed photos (`hero-*`, `free-*`). Licensed stock
+    photos (`slide-*`, `bg-*`, destinations, About) are git-ignored. Name new images so `.gitignore`
+    sorts them correctly: free-licensed photos get `free-*`.
+  - Full-width photos: use `Section`'s `background` prop (a decorative photo behind the section's text).
 - **Sliders:** build them on `useSlides` and `SlideControls`. No autoplay. Hidden slides are `aria-hidden`, and `inert`
   if they could contain anything focusable. Swipes count only when mostly sideways and made with one finger.
   Name a slider "carousel" with `aria-roledescription`. Make it a `group` if it's inside a section that's already a region.

@@ -26,24 +26,24 @@
 }
 
 @layer base {
-  /* Header heights, matching the rows in Nav.jsx. --header-height is everything above the hero (so the hero can
-     fill the rest of the screen). --sticky-height is the part that stays stuck while scrolling (so anchor jumps
-     don't land under it). Phones: one sticky 5rem bar. Desktop: a 7rem logo row that scrolls away, plus a
-     3.5rem sticky links row. */
+  /* The fixed header's height, matching the rows in Nav.jsx. The header always stays the same size, so this
+     is both what the hero pads its content by and how far anchor jumps stop short of the top.
+     Phones: one 5rem bar. Desktop: a 7rem logo row plus a 3.5rem links row. */
   :root {
     --header-height: 5rem;
-    --sticky-height: 5rem;
   }
   @media (width >= 64rem) {
     :root {
       --header-height: 10.5rem;
-      --sticky-height: 3.5rem;
     }
   }
 
+  /* scroll-padding-top tells the browser the top of the window is covered by the fixed header. Anchor jumps
+     and keyboard focus scrolling both stop below it, so nothing lands hidden underneath (WCAG 2.4.11). */
   html {
     @apply no-scrollbar;
     scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-height) + 1rem);
   }
 
   /* Stop the page behind an open destination dialog from scrolling. */
@@ -71,15 +71,6 @@
   h2,
   h3 {
     @apply font-serif;
-  }
-
-  /* Keeps section headings visible below the sticky bar after an anchor jump, with a little breathing room. */
-  section[id] {
-    scroll-margin-top: calc(var(--sticky-height) + 1rem);
-  }
-  /* The logo links to #top. Offsetting by the whole header brings the logo row back into view (the true top). */
-  #top {
-    scroll-margin-top: var(--header-height);
   }
 
   :focus-visible {

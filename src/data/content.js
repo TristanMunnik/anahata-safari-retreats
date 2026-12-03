@@ -10,8 +10,12 @@ export const site = {
   name: 'Anahata Safari Retreats',
   // Round logo in the footer, shown next to the business name, so its alt text is empty to avoid reading the name twice.
   logo: { name: 'logo', widths: [96, 192], width: 192, height: 192, alt: '' },
-  // Script logo in the nav. It *is* the business name there, so its alt text is the name.
-  scriptLogo: { name: 'logo-script', widths: [225], width: 225, height: 105, alt: 'Anahata Safari Retreats' },
+  // Script logo in the nav, with transparent backgrounds: light (white) over the hero photo, dark on the cream nav.
+  // It *is* the business name there, so its alt text is the name.
+  scriptLogos: {
+    light: { name: 'logo-script-light', widths: [450], width: 450, height: 210, alt: 'Anahata Safari Retreats' },
+    dark: { name: 'logo-script-dark', widths: [450], width: 450, height: 210, alt: 'Anahata Safari Retreats' },
+  },
   calendlyUrl: 'https://calendly.com/info-46333',
   ctaLabel: 'Book a free discovery call',
   privacyPolicyUrl: 'https://anahatasafariretreats.com/privacy-policy/',
@@ -287,6 +291,8 @@ export const packages = [
 
 export const howItWorks = {
   heading: 'How It Works',
+  // Background photo behind text: decorative, so its alt text is empty (screen readers skip it).
+  background: { name: 'bg-yoga-hills', widths: [800, 1600, 2400], width: 2400, height: 1203, alt: '', decorative: true },
   // The live intro repeated copy from the Hero and Why Choose Us sections, so it was removed.
   intro: null,
   steps: [
@@ -313,6 +319,8 @@ export const howItWorks = {
 export const testimonialsSection = {
   heading: 'Testimonials',
   subheading: 'Feedback we love from our clients',
+  // Background photo behind the quotes: decorative. Photo: David Clode on Unsplash (Unsplash License).
+  background: { name: 'free-savanna', widths: [800, 1600, 2400], width: 2400, height: 1608, alt: '', decorative: true },
 }
 
 export const testimonials = [
@@ -364,4 +372,6 @@ export const contact = {
     url: 'https://instagram.com/anahatasafariretreats',
   },
   formHeading: 'Send us an enquiry',
+  // Background photo behind the section: decorative, so its alt text is empty.
+  background: { name: 'bg-elephants', widths: [800, 1600, 2400], width: 2400, height: 906, alt: '', decorative: true },
 }
