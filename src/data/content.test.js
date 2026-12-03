@@ -6,23 +6,40 @@ import {
   howItWorks,
   navLinks,
   packages,
+  photoBand,
   site,
   testimonials,
+  testimonialsSection,
   whyChooseUs,
 } from './content.js'
 import { existsSync } from 'node:fs'
 import sharp from 'sharp'
 
 const [freeHero, ...stockSlides] = hero.images
-const photos = [...hero.images, about.image, ...destinations.map((d) => d.image)]
+// Photos that show content, so they need a description.
+const photos = [...hero.images, photoBand.image, about.image, ...destinations.map((d) => d.image)]
+// Photos used purely as backgrounds behind text.
+const backgrounds = [howItWorks.background, testimonialsSection.background]
 
-// Committed to the repo: the logos and the free-licensed (Unsplash) first hero photo. Always checked.
-const committedImages = [site.logo, site.scriptLogo, freeHero]
+// Committed to the repo: the logos and the free-licensed (Unsplash) photos. Always checked.
+const committedImages = [
+  site.logo,
+  site.scriptLogos.light,
+  site.scriptLogos.dark,
+  freeHero,
+  testimonialsSection.background,
+]
 
 // Licensed stock photos aren't in the repo. They're generated locally with `npm run images`. On a fresh
 // clone none exist, so they're skipped. Once any has been generated, all of them are checked, so a missing
 // or wrong-sized one still fails.
-const stockImages = [...stockSlides, about.image, ...destinations.map((d) => d.image)]
+const stockImages = [
+  ...stockSlides,
+  photoBand.image,
+  howItWorks.background,
+  about.image,
+  ...destinations.map((d) => d.image),
+]
 const stockGenerated = stockImages.some((p) => existsSync(`public/images/${p.name}-${p.widths[0]}.webp`))
 const allImages = stockGenerated ? [...committedImages, ...stockImages] : committedImages
 
@@ -81,6 +98,13 @@ describe('site content', () => {
     for (const image of photos) {
       expect(image.alt.trim()).not.toBe('')
       expect(image.alt).not.toMatch(/placeholder/i)
+    }
+  })
+
+  it('marks background photos as decorative, with empty alt text', () => {
+    for (const image of backgrounds) {
+      expect(image.decorative).toBe(true)
+      expect(image.alt).toBe('')
     }
   })
 

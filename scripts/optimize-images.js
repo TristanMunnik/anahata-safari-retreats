@@ -33,13 +33,47 @@ const photos = [
     widths: [600, 1000],
     crop: { aspect: 5 / 6, position: 'left' },
   },
+  // Full-width photo sections. band-* and bg-* are licensed stock photos, so git ignores them.
+  { source: 'AdobeStock_319184773.jpeg', name: 'band-elephants', widths: [800, 1600, 2400] },
+  { source: 'AdobeStock_193813506.jpeg', name: 'bg-yoga-hills', widths: [800, 1600, 2400] },
+  // Free under the Unsplash License: "Acacia trees on golden savanna" by David Clode. free-* is committed.
+  { source: 'unsplash-golden-savanna-david-clode.jpg', name: 'free-savanna', widths: [800, 1600, 2400] },
 ]
 
 const logo = { source: 'ASR Logo.jpg', name: 'logo', widths: [96, 192] }
 
-// The script logo from the original site (a 225×105 screenshot). It's kept at its own size, since
-// enlarging it would only blur it, and saved at high quality because thin script lines show artifacts.
-const scriptLogo = { source: 'screenshot-2026-12-03-154154LOGO.png', name: 'logo-script', widths: [225], quality: 92 }
+// The script logo from the original site is a 225×105 screenshot: black ink on a beige box. To sit on any
+// background, its beige is removed. How dark each pixel is becomes its opacity, so the ink stays and the
+// beige disappears. It's enlarged 2× first (smoother edges at its bigger display size), then saved in white
+// (for over photos) and in dark bark (for the cream nav).
+const scriptLogo = {
+  source: 'screenshot-2026-12-03-154154LOGO.png',
+  width: 450,
+  height: 210,
+  colors: { light: { r: 251, g: 248, b: 243 }, dark: { r: 46, g: 38, b: 32 } },
+}
+
+async function saveTransparentLogos() {
+  const { source, width, height, colors } = scriptLogo
+  // Greyscale, inverted (ink becomes bright), then stretched so the beige (about 15 after inverting) maps to 0
+  // and full ink to 255. That gives the opacity for each pixel.
+  const opacity = await sharp(path.join(SOURCE_DIR, source))
+    .resize(width, height, { kernel: 'lanczos3' })
+    .greyscale()
+    .negate()
+    .linear(255 / 225, (-15 * 255) / 225)
+    .raw()
+    .toBuffer()
+
+  for (const [variant, background] of Object.entries(colors)) {
+    const output = path.join(OUTPUT_DIR, `logo-script-${variant}-${width}.webp`)
+    await sharp({ create: { width, height, channels: 3, background } })
+      .joinChannel(opacity, { raw: { width, height, channels: 1 } })
+      .webp({ quality: 92, alphaQuality: 100 })
+      .toFile(output)
+    console.log(`${output}  transparent`)
+  }
+}
 
 async function savePhoto({ source, name, widths, crop, quality = QUALITY }) {
   const input = path.join(SOURCE_DIR, source)
@@ -80,7 +114,8 @@ async function saveFavicons() {
 }
 
 await mkdir(OUTPUT_DIR, { recursive: true })
-for (const photo of [...photos, logo, scriptLogo]) {
+for (const photo of [...photos, logo]) {
   await savePhoto(photo)
 }
+await saveTransparentLogos()
 await saveFavicons()
