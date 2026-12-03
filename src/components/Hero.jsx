@@ -68,7 +68,7 @@ export default function Hero() {
 
       {/* Darkens the photo behind the text so it stays readable: evenly on phones, from the left on wider screens. */}
       <div
-        className="absolute inset-0 -z-10 bg-bark/55 md:bg-transparent md:bg-linear-to-r md:from-bark/85 md:via-bark/45 md:to-transparent"
+        className="absolute inset-0 -z-10 bg-bark/60 md:bg-transparent md:bg-linear-to-r md:from-bark/90 md:via-bark/60 md:to-bark/10"
         aria-hidden="true"
       />
 

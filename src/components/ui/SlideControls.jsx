@@ -3,12 +3,15 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 const tones = {
   // On photos or dark backgrounds.
   dark: {
-    button: 'border-linen/60 text-linen hover:bg-linen/15',
+    // A soft dark backing keeps the controls visible over bright photos.
+    button: 'border-linen/70 bg-bark/40 text-linen backdrop-blur-sm hover:bg-bark/60',
+    track: 'rounded-full bg-bark/40 backdrop-blur-sm',
     dot: 'bg-linen/45',
     activeDot: 'bg-linen',
   },
   light: {
     button: 'border-bark/30 text-bark hover:bg-bark/5',
+    track: '',
     dot: 'bg-bark/30',
     activeDot: 'bg-bark',
   },
@@ -27,7 +30,7 @@ export default function SlideControls({ count, current, itemLabel, onPrevious, o
         <span className="sr-only">Previous {itemLabel}</span>
       </button>
 
-      <div className="flex">
+      <div className={`flex ${colors.track}`}>
         {Array.from({ length: count }, (_, index) => (
           <button
             key={index}

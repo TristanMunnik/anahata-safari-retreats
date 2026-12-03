@@ -37,7 +37,7 @@ export default function Testimonials() {
                   <span className="block font-serif text-7xl leading-none text-ochre" aria-hidden="true">
                     “
                   </span>
-                  <blockquote className="max-w-4xl font-serif text-3xl leading-snug text-linen md:text-4xl">
+                  <blockquote className="max-w-4xl font-serif text-2xl leading-snug text-linen md:text-4xl">
                     <p>{testimonial.quote}</p>
                   </blockquote>
                   <figcaption className="mt-5 text-sand">
