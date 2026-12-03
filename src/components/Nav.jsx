@@ -46,7 +46,7 @@ export default function Nav() {
       <nav aria-label="Main" className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:h-24">
         {/* The logo image is the link's only content, so its alt text ("Anahata Safari Retreats") names the link. */}
         <a href="#top" className="shrink-0" onClick={closeMenu}>
-          <ResponsiveImage image={site.scriptLogo} sizes="140px" className="h-14 w-auto lg:h-16" />
+          <ResponsiveImage image={site.scriptLogo} sizes="(min-width: 1024px) 137px, 120px" className="h-14 w-auto lg:h-16" />
         </a>
 
         <ul className="hidden items-center gap-4 lg:flex">

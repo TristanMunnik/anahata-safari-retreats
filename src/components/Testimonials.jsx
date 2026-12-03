@@ -30,6 +30,7 @@ export default function Testimonials() {
                 aria-roledescription="slide"
                 aria-label={`${index + 1} of ${count}`}
                 aria-hidden={!isCurrent}
+                inert={!isCurrent}
                 className={`col-start-1 row-start-1 transition-[opacity,visibility] duration-500 ${isCurrent ? 'visible opacity-100' : 'invisible opacity-0'}`}
               >
                 <figure>
