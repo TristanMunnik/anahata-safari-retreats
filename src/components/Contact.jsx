@@ -45,7 +45,7 @@ export default function Contact() {
           </ul>
         </div>
 
-        <div className="rounded-3xl bg-sand p-6 ring-1 ring-bark/5 sm:p-10">
+        <div className="rounded-sm border border-bark/15 bg-sand p-6 sm:p-10">
           <h3 className="mb-6 text-3xl font-semibold">{contact.formHeading}</h3>
           <EnquiryForm />
         </div>

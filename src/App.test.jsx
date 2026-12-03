@@ -37,8 +37,9 @@ describe('App', () => {
     for (const img of document.querySelectorAll('img')) {
       expect(img).toHaveAttribute('alt')
     }
+    // 6 photos on the page, plus each destination's photo again inside its details dialog.
     const photos = screen.getByRole('main').querySelectorAll('img')
-    expect(photos.length).toBe(6)
+    expect(photos.length).toBe(10)
     for (const img of photos) {
       expect(img.getAttribute('alt').trim()).not.toBe('')
     }
@@ -54,13 +55,19 @@ describe('App', () => {
     }
   })
 
-  it('shows destination facts, package features and full testimonials without pop-ups', () => {
+  it('has an Explore button with a details dialog for each destination', () => {
     render(<App />)
+    expect(screen.getAllByRole('button', { name: /^explore /i })).toHaveLength(4)
+    // Dialogs are closed, but their details are in the page markup (good for search engines).
     expect(screen.getAllByText('Best time to travel')).toHaveLength(4)
     expect(screen.getAllByText('Suggested trip length')).toHaveLength(4)
+    expect(screen.queryByRole('dialog')).toBeNull()
+  })
+
+  it('shows package features and full testimonials directly on the page', () => {
+    render(<App />)
     expect(screen.getAllByText('Venue setup').length).toBeGreaterThan(0)
     expect(screen.getByText(/Can’t recommend having a retreat planner enough!/)).toBeInTheDocument()
-    expect(screen.queryByRole('dialog')).toBeNull()
   })
 
   it('opens every new-tab link safely', () => {

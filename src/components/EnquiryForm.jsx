@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { Send } from 'lucide-react'
 import { destinations } from '../data/content.js'
 import { validateEnquiry } from '../utils/validateEnquiry.js'
 
@@ -9,7 +8,7 @@ const emptyValues = { name: '', email: '', groupSize: '', destination: '', messa
 const fieldOrder = ['name', 'email', 'groupSize', 'destination', 'message']
 
 const inputClasses =
-  'mt-2 block w-full rounded-xl border bg-linen px-4 py-3 text-bark placeholder:text-stone/60 focus:border-clay focus:outline-none focus:ring-2 focus:ring-clay/30'
+  'mt-2 block w-full rounded-sm border bg-linen px-4 py-3 text-bark placeholder:text-stone/60 focus:border-clay focus:outline-none focus:ring-2 focus:ring-clay/30'
 
 function FieldError({ id, message }) {
   if (!message) return null
@@ -115,9 +114,8 @@ export default function EnquiryForm() {
 
       <button
         type="submit"
-        className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-clay px-6 py-3 text-sm font-semibold text-clay-dark transition-colors hover:bg-clay hover:text-linen"
+        className="inline-flex min-h-12 items-center rounded-sm border-2 border-clay px-7 py-3 text-base font-medium text-clay-dark transition-colors hover:bg-clay hover:text-linen"
       >
-        <Send className="size-4" aria-hidden="true" />
         Send enquiry
       </button>
 

@@ -1,25 +1,37 @@
-import { Check } from 'lucide-react'
 import { packages, packagesSection } from '../data/content.js'
 import CtaButton from './ui/CtaButton.jsx'
 import Section from './ui/Section.jsx'
 
-function FeatureItem({ feature }) {
+// The featured (Signature) package is a dark card, so it stands out without an outline or badge pill.
+const styles = {
+  standard: {
+    card: 'bg-linen text-bark border border-bark/15',
+    subtitle: 'text-olive',
+    marker: 'marker:text-ochre',
+    nested: 'text-stone',
+  },
+  featured: {
+    card: 'bg-bark text-sand',
+    subtitle: 'text-ochre',
+    marker: 'marker:text-ochre',
+    nested: 'text-sand/75',
+  },
+}
+
+function FeatureItem({ feature, style }) {
   // A feature is either plain text or { text, items } for a nested list.
   const text = typeof feature === 'string' ? feature : feature.text
 
   return (
-    <li className="flex gap-3">
-      <Check className="mt-1 size-4 shrink-0 text-clay" aria-hidden="true" />
-      <div>
-        {text}
-        {feature.items && (
-          <ul className="mt-2 list-disc space-y-1 pl-5 text-stone marker:text-ochre">
-            {feature.items.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        )}
-      </div>
+    <li>
+      {text}
+      {feature.items && (
+        <ul className={`mt-2 list-[circle] space-y-1 pl-5 ${style.nested}`}>
+          {feature.items.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      )}
     </li>
   )
 }
@@ -27,32 +39,33 @@ function FeatureItem({ feature }) {
 export default function Packages() {
   return (
     <Section id="packages" heading={packagesSection.heading} intro={packagesSection.intro}>
-      <div className="grid items-start gap-8 lg:grid-cols-2">
+      <div className="grid items-start gap-6 lg:grid-cols-2">
         {packages.map((pkg) => {
-          const isFeatured = Boolean(pkg.badge)
+          const style = pkg.badge ? styles.featured : styles.standard
 
           return (
             <article
               key={pkg.id}
               aria-labelledby={`${pkg.id}-package-name`}
-              className={`relative rounded-3xl bg-linen p-6 sm:p-10 ${
-                isFeatured ? 'ring-2 ring-clay' : 'ring-1 ring-bark/10'
-              }`}
+              className={`relative rounded-sm p-6 sm:p-10 ${style.card}`}
             >
+              {/* Pinned to the corner so both package titles line up. */}
               {pkg.badge && (
-                <p className="absolute -top-3.5 left-6 rounded-full bg-clay px-4 py-1 text-xs font-semibold uppercase tracking-wider text-linen sm:left-10">
-                  {pkg.badge}
-                </p>
+                <p className="mb-3 text-sm font-medium text-ochre sm:absolute sm:right-10 sm:top-10 sm:mb-0">{pkg.badge}</p>
               )}
-              <h3 id={`${pkg.id}-package-name`} className="text-3xl font-semibold">
+              {/* Right padding keeps a long title clear of the corner badge. */}
+              <h3
+                id={`${pkg.id}-package-name`}
+                className={`text-3xl font-semibold md:text-4xl ${pkg.badge ? 'sm:pr-32' : ''}`}
+              >
                 {pkg.name}
               </h3>
-              <p className="mt-1 font-medium text-olive">{pkg.subtitle}</p>
+              <p className={`mt-2 text-lg ${style.subtitle}`}>{pkg.subtitle}</p>
 
-              <p className="mt-8 text-sm font-semibold uppercase tracking-wider text-bark">{pkg.featuresIntro}</p>
-              <ul className="mt-4 space-y-3 text-sm leading-relaxed">
+              <p className="mt-8 font-semibold">{pkg.featuresIntro}</p>
+              <ul className={`mt-4 list-disc space-y-3 pl-5 leading-relaxed ${style.marker}`}>
                 {pkg.features.map((feature) => (
-                  <FeatureItem key={typeof feature === 'string' ? feature : feature.text} feature={feature} />
+                  <FeatureItem key={typeof feature === 'string' ? feature : feature.text} feature={feature} style={style} />
                 ))}
               </ul>
             </article>
@@ -60,7 +73,7 @@ export default function Packages() {
         })}
       </div>
 
-      <div className="mt-12 text-center">
+      <div className="mt-12">
         <CtaButton />
       </div>
     </Section>

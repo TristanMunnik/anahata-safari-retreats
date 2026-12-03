@@ -30,11 +30,12 @@ export const hero = {
   subheading:
     'Experience the serenity and beauty of a safari retreat in East Africa. All-inclusive retreat planning services for yoga teachers and wellness professionals.',
   image: {
+    // Photo: Catherine Merlin on Unsplash (Unsplash License).
     name: 'hero',
-    widths: [800, 1600],
-    width: 1600,
-    height: 1068,
-    alt: 'A woman in a sun hat sits on a rocky outcrop looking out over acacia trees and the open savanna',
+    widths: [800, 1600, 2400],
+    width: 2400,
+    height: 1598,
+    alt: 'An acacia tree silhouetted against an orange sky over open savanna',
   },
 }
 

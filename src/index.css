@@ -20,6 +20,15 @@
     scroll-behavior: smooth;
   }
 
+  /* Stop the page behind an open destination dialog from scrolling. The stable gutter keeps space for the
+     scrollbar, so the page doesn't jump sideways when the scrollbar disappears. */
+  html {
+    scrollbar-gutter: stable;
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;

@@ -26,6 +26,7 @@ photos-original/*
 !photos-original/README.md
 
 # Web versions of licensed stock photos: generated locally with `npm run images`.
-# The logo and favicons are the business's own, so they stay in git.
+# The logo and favicons are the business's own, and the hero is free-licensed (Unsplash), so those stay in git.
 public/images/*.webp
 !public/images/logo-*.webp
+!public/images/hero-*.webp
