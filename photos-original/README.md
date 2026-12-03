@@ -8,19 +8,20 @@ Which original is used where is set in `scripts/optimize-images.js`.
 
 | Used for | Original |
 |---|---|
-| Hero | `unsplash-acacia-dawn-catherine-merlin.jpg`: free under the [Unsplash License](https://unsplash.com/license), from [this photo page](https://unsplash.com/photos/acacia-tree-silhouetted-against-an-african-sunset-Q4QXdCCbVzI) |
+| Hero slide 1 | `unsplash-acacia-dawn-catherine-merlin.jpg`: free under the [Unsplash License](https://unsplash.com/license), from [this photo page](https://unsplash.com/photos/acacia-tree-silhouetted-against-an-african-sunset-Q4QXdCCbVzI) |
+| Hero slide 2 (balloons) | `AdobeStock_292354085.jpeg` |
+| Hero slide 3 (acacia sunset) | `AdobeStock_288288718.jpeg` |
+| Hero slide 4 (savanna view) | `AdobeStock_294549636.jpeg` |
 | Tanzania | `AdobeStock_235274956.jpeg` |
 | Kenya | `AdobeStock_160605126.jpeg` |
 | Uganda | `AdobeStock_191611521.jpeg` |
 | Rwanda | `AdobeStock_231659491.jpeg` |
 | About (cropped to portrait) | `AdobeStock_246737749.jpeg` |
-| Logo and favicons | `ASR Logo.jpg` |
+| Round logo (footer) and favicons | `ASR Logo.jpg` |
+| Script logo (nav) | `screenshot-2026-12-03-154154LOGO.png`: a 225×105 screenshot from the old site. Replace it with the original logo file for sharper results. |
 
 **Spares, not used yet:**
-- `AdobeStock_294549636.jpeg`: woman in a sun hat on rocks overlooking the savanna (the previous hero)
 - `AdobeStock_193813506.jpeg`: yoga above misty hills
-- `AdobeStock_288288718.jpeg`: acacia at sunset
-- `AdobeStock_292354085.jpeg`: hot-air balloons over a river
 - `AdobeStock_319184773.jpeg`: elephant panorama
 - `Google Forms Image.jpg`: banner crop of the elephant panorama
 

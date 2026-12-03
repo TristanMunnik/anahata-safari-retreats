@@ -43,9 +43,9 @@ npm install
 npm run dev        # http://localhost:5173
 ```
 
-> **Most photos aren't included in this repo.** The destination and About photos are licensed stock images, so they
-> can't be redistributed. The free-licensed hero photo and the logo are included. A fresh clone runs fine, but the
-> other photo spots show their alt text instead of an image. With the originals in
+> **Most photos aren't included in this repo.** Hero slides 2–4, the destination photos and the About photo are
+> licensed stock images, so they can't be redistributed. The free-licensed first hero photo and the logos are included.
+> A fresh clone runs fine, but those other photo spots show their alt text instead of an image. With the originals in
 > `photos-original/`, `npm run images` generates the web versions.
 
 | Script | What it does |
@@ -91,6 +91,10 @@ docs/intent/               # the feature's intent and design doc
 - **The form is honest.** It isn't connected to a service yet, so the success message says so rather than pretending
   the enquiry was sent.
 - **No prices.** The business discusses pricing on the discovery call, so packages list features only.
+- **Sliders without a library.** The hero and testimonials share a small tested hook (`useSlides`) and a
+  `SlideControls` component. There's no autoplay (moving content needs a pause control under WCAG 2.2.2). The hero only
+  renders photos that have been seen plus both neighbours, so the first load stays fast. Testimonials share one grid
+  cell, so the page never jumps between quotes.
 - **Native `<dialog>` for destination details.** `showModal()` makes the page behind inert and keeps keyboard focus
   inside, so there's no focus-trap library to maintain. jsdom doesn't implement it, so the tests use a small stand-in
   (`src/test/setup.js`), and the real behavior was checked in a browser.
@@ -111,7 +115,7 @@ docs/intent/               # the feature's intent and design doc
 
 - Hero: [Acacia tree silhouetted against an african sunset](https://unsplash.com/photos/acacia-tree-silhouetted-against-an-african-sunset-Q4QXdCCbVzI)
   by Catherine Merlin on Unsplash ([Unsplash License](https://unsplash.com/license)).
-- Destination and About photos: licensed stock images supplied by the business, not included in this repo.
+- Hero slides 2–4, destination and About photos: licensed stock images supplied by the business, not included in this repo.
 
 ## How this was built
 
