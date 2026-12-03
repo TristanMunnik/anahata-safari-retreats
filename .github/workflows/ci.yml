@@ -1,0 +1,27 @@
+# Runs lint, tests and a production build on every pull request and every push to main,
+# so a broken change shows up as a red check on the PR before it's merged.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      # npm ci installs exactly what's in package-lock.json, so CI tests the same versions as your computer.
+      - run: npm ci
+      - run: npm run lint
+      # The licensed stock photos aren't in the repo, so the image tests check the committed images only
+      # (see src/data/content.test.js).
+      - run: npm test
+      - run: npm run build
