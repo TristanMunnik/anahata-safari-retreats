@@ -33,8 +33,8 @@ const photos = [
     widths: [600, 1000],
     crop: { aspect: 5 / 6, position: 'left' },
   },
-  // Full-width photo sections. band-* and bg-* are licensed stock photos, so git ignores them.
-  { source: 'AdobeStock_319184773.jpeg', name: 'band-elephants', widths: [800, 1600, 2400] },
+  // Full-width section backgrounds. bg-* are licensed stock photos, so git ignores them.
+  { source: 'AdobeStock_319184773.jpeg', name: 'bg-elephants', widths: [800, 1600, 2400] },
   { source: 'AdobeStock_193813506.jpeg', name: 'bg-yoga-hills', widths: [800, 1600, 2400] },
   // Free under the Unsplash License: "Acacia trees on golden savanna" by David Clode. free-* is committed.
   { source: 'unsplash-golden-savanna-david-clode.jpg', name: 'free-savanna', widths: [800, 1600, 2400] },

@@ -6,7 +6,6 @@ import {
   howItWorks,
   navLinks,
   packages,
-  photoBand,
   site,
   testimonials,
   testimonialsSection,
@@ -17,9 +16,9 @@ import sharp from 'sharp'
 
 const [freeHero, ...stockSlides] = hero.images
 // Photos that show content, so they need a description.
-const photos = [...hero.images, photoBand.image, about.image, ...destinations.map((d) => d.image)]
+const photos = [...hero.images, about.image, ...destinations.map((d) => d.image)]
 // Photos used purely as backgrounds behind text.
-const backgrounds = [howItWorks.background, testimonialsSection.background]
+const backgrounds = [howItWorks.background, testimonialsSection.background, contact.background]
 
 // Committed to the repo: the logos and the free-licensed (Unsplash) photos. Always checked.
 const committedImages = [
@@ -35,8 +34,8 @@ const committedImages = [
 // or wrong-sized one still fails.
 const stockImages = [
   ...stockSlides,
-  photoBand.image,
   howItWorks.background,
+  contact.background,
   about.image,
   ...destinations.map((d) => d.image),
 ]

@@ -289,17 +289,6 @@ export const packages = [
   },
 ]
 
-// A full-width photo strip between Destinations and Why Choose Us. No text sits on it, so it has descriptive alt text.
-export const photoBand = {
-  image: {
-    name: 'band-elephants',
-    widths: [800, 1600, 2400],
-    width: 2400,
-    height: 906,
-    alt: 'Elephants grazing among bare branches on the savanna while a traveller photographs them from a safari vehicle',
-  },
-}
-
 export const howItWorks = {
   heading: 'How It Works',
   // Background photo behind text: decorative, so its alt text is empty (screen readers skip it).
@@ -383,4 +372,6 @@ export const contact = {
     url: 'https://instagram.com/anahatasafariretreats',
   },
   formHeading: 'Send us an enquiry',
+  // Background photo behind the section: decorative, so its alt text is empty.
+  background: { name: 'bg-elephants', widths: [800, 1600, 2400], width: 2400, height: 906, alt: '', decorative: true },
 }

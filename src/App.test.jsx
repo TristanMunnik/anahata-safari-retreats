@@ -34,7 +34,7 @@ describe('App', () => {
   it('gives every image an alt attribute: descriptions for photos, empty only for decorative backgrounds', () => {
     render(<App />)
     // Decorative images (alt=""): the round footer logo and the nav's dark logo duplicate sit next to the
-    // business name, and the How It Works and Testimonials photos are backgrounds behind text.
+    // business name, and the How It Works, Testimonials and Contact photos are backgrounds behind text.
     for (const img of document.querySelectorAll('img')) {
       expect(img).toHaveAttribute('alt')
     }
@@ -43,11 +43,11 @@ describe('App', () => {
     const described = mainImages.filter((img) => img.getAttribute('alt').trim() !== '')
     const decorative = mainImages.filter((img) => img.getAttribute('alt') === '')
 
-    // Hero: the current slide plus both neighbours (the rest render once visited). The photo band.
+    // Hero: the current slide plus both neighbours (the rest render once visited).
     // 4 destination cards, each with its photo again inside its details dialog. The About photo.
-    expect(described).toHaveLength(3 + 1 + 4 * 2 + 1)
-    // The two section backgrounds, and nothing else.
-    expect(decorative).toHaveLength(2)
+    expect(described).toHaveLength(3 + 4 * 2 + 1)
+    // The three section backgrounds, and nothing else.
+    expect(decorative).toHaveLength(3)
   })
 
   it('links every discovery-call button to Calendly in a new tab', () => {
