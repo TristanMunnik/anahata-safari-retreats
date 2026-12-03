@@ -82,7 +82,10 @@ None. The owner asked for this layout and said "whatever you think looks best" f
 ## Follow-up changes (requested after the first build)
 - **Gradual nav:** instead of switching once the hero has passed, the nav fades from transparent to solid cream
   in step with scrolling through the hero (`navSolidity` in `src/utils/navProgress.js`, a tested pure function).
-  The logos cross-fade with it.
+  The logos cross-fade with it. Testing in the browser showed that a fade spread over the whole hero left the nav
+  half-transparent just as the big hero headline scrolled under it, which made both unreadable. So the fade runs over
+  the first 35% of the hero (`FADE_PORTION`, about 250px on desktop), and the nav blurs what passes behind it as it
+  fills in.
   The links switch from white to dark at the halfway point, because at mid-fade neither colour reads well.
 - **Elephant photo:** moved from a standalone photo band to the Contact section's background (decorative, darkened).
   The enquiry form keeps its solid card. Contact was chosen so photo and plain sections keep alternating down the page.
