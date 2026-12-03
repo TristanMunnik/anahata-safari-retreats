@@ -19,6 +19,19 @@
     <title>Anahata Safari Retreats | Safari retreats in East Africa</title>
   </head>
   <body>
+    <!--
+      Netlify Forms finds forms by reading this HTML when the site is deployed. The real form is built by React
+      (EnquiryForm.jsx), which Netlify can't see, so this hidden copy registers the "enquiry" form and its fields.
+      Keep the field names in sync with ENQUIRY_FIELDS in src/utils/submitEnquiry.js (a test checks it).
+    -->
+    <form name="enquiry" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="text" name="groupSize" />
+      <input type="text" name="subject" />
+      <textarea name="message"></textarea>
+      <input type="text" name="bot-field" />
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

@@ -4,7 +4,7 @@ const valid = {
   name: 'Jane Doe',
   email: 'jane@example.com',
   groupSize: '12',
-  destination: 'kenya',
+  subject: 'Kenya retreat',
   message: 'A 7-day yoga retreat in September.',
 }
 
@@ -31,7 +31,7 @@ describe('validateEnquiry', () => {
     expect(validateEnquiry({ ...valid, email: '  jane@example.com ' })).toEqual({})
   })
 
-  it('does not require group size or destination', () => {
-    expect(validateEnquiry({ ...valid, groupSize: '', destination: '' })).toEqual({})
+  it('does not require group size or subject', () => {
+    expect(validateEnquiry({ ...valid, groupSize: '', subject: '' })).toEqual({})
   })
 })

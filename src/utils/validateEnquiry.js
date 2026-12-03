@@ -1,7 +1,7 @@
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 // Returns an object of field errors. An empty object means the enquiry is valid.
-// Group size and preferred destination are optional.
+// Group size and subject are optional.
 export function validateEnquiry(values) {
   const errors = {}
   const name = values.name?.trim() ?? ''
