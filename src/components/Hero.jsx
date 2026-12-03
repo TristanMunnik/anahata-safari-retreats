@@ -17,7 +17,7 @@ export default function Hero() {
     <section
       id="top"
       aria-labelledby="hero-heading"
-      className="relative isolate flex min-h-[calc(100svh-var(--header-height))] items-end overflow-hidden px-4 pb-32 pt-16 sm:px-6 md:items-center md:pb-24"
+      className="relative isolate flex min-h-svh items-end overflow-hidden px-4 pb-32 pt-[calc(var(--header-height)+2rem)] sm:px-6 md:items-center md:pb-24"
       {...swipeHandlers}
     >
       {/* The carousel region covers the hero but ignores the pointer, so the headline and CTA stay clickable.
@@ -66,6 +66,10 @@ export default function Hero() {
           Photo {current + 1} of {count}
         </p>
       </div>
+
+      {/* The hero fills the whole screen behind the transparent nav. This darkens the top edge so the white logo
+          and links stay readable over any slide. */}
+      <div className="absolute inset-x-0 top-0 -z-10 h-56 bg-linear-to-b from-bark/70 to-transparent" aria-hidden="true" />
 
       {/* Darkens the photo behind the text so it stays readable: evenly on phones, from the left on wider screens. */}
       <div

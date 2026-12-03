@@ -1,16 +1,37 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Menu, X } from 'lucide-react'
 import { navLinks, site } from '../data/content.js'
 import CtaButton from './ui/CtaButton.jsx'
 import ResponsiveImage from './ui/ResponsiveImage.jsx'
 
-// Layout:
-// - Phones: one sticky bar with the logo and a menu button.
-// - Desktop (lg+): the logo centered on its own row, which scrolls away, then a sticky row of links under it.
-// The row heights here must match --header-height and --sticky-height in index.css.
+// Is the hero photo still behind the (fixed) nav? Read straight from the page, and re-read on scroll and
+// resize. useSyncExternalStore is React's built-in way to subscribe to something outside React, like this.
+function subscribeToScroll(onChange) {
+  window.addEventListener('scroll', onChange, { passive: true })
+  window.addEventListener('resize', onChange)
+  return () => {
+    window.removeEventListener('scroll', onChange)
+    window.removeEventListener('resize', onChange)
+  }
+}
+function isOverHero() {
+  const hero = document.getElementById('top')
+  const header = document.getElementById('site-header')
+  if (!hero || !header) return true
+  return hero.getBoundingClientRect().bottom > header.offsetHeight
+}
+
+// Layout (the same size at all times, fixed to the top so it can sit over the hero photo):
+// - Phones: one 5rem bar with the logo and a menu button.
+// - Desktop (lg+): a 7rem centered logo row plus a 3.5rem links row.
+// These heights must match --header-height in index.css.
+// Over the hero it's transparent with a white logo and links. Once the hero has scrolled behind it, or while
+// the phone menu is open, it's solid cream with the dark logo.
 export default function Nav() {
   const [isOpen, setIsOpen] = useState(false)
   const menuButtonRef = useRef(null)
+  const overHero = useSyncExternalStore(subscribeToScroll, isOverHero, () => true)
+  const solid = isOpen || !overHero
 
   useEffect(() => {
     if (!isOpen) return
@@ -36,80 +57,74 @@ export default function Nav() {
   }, [isOpen])
 
   const closeMenu = () => setIsOpen(false)
+  const linkColor = solid ? 'text-stone hover:text-clay' : 'text-linen hover:text-sand'
 
   return (
-    <>
-      {/* Solid cream (no transparency) so it exactly matches the script logo's own background. */}
-      <header className="sticky top-0 z-50 bg-cream lg:static">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-linen focus:px-4 focus:py-2"
-        >
-          Skip to content
+    <header
+      id="site-header"
+      data-state={solid ? 'solid' : 'transparent'}
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${solid ? 'border-bark/10 bg-cream' : 'border-transparent bg-transparent'}`}
+    >
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-linen focus:px-4 focus:py-2"
+      >
+        Skip to content
+      </a>
+
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:h-28 lg:justify-center">
+        {/* Both logo versions are stacked and cross-faded, so the switch never flashes blank. Only the white one
+            carries the alt text, so the link is named "Anahata Safari Retreats" exactly once. */}
+        <a href="#top" onClick={closeMenu} className="relative block">
+          <ResponsiveImage
+            image={site.scriptLogos.light}
+            sizes="(min-width: 1024px) 206px, 137px"
+            className={`h-16 w-auto transition-opacity duration-300 lg:h-24 ${solid ? 'opacity-0' : 'opacity-100'}`}
+          />
+          <ResponsiveImage
+            image={{ ...site.scriptLogos.dark, alt: '' }}
+            sizes="(min-width: 1024px) 206px, 137px"
+            className={`absolute inset-0 h-16 w-auto transition-opacity duration-300 lg:h-24 ${solid ? 'opacity-100' : 'opacity-0'}`}
+          />
         </a>
 
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between border-b border-bark/10 px-4 sm:px-6 lg:h-28 lg:justify-center lg:border-b-0">
-          {/* The logo image is the link's only content, so its alt text ("Anahata Safari Retreats") names the link. */}
-          <a href="#top" onClick={closeMenu}>
-            <ResponsiveImage
-              image={site.scriptLogo}
-              sizes="(min-width: 1024px) 171px, 120px"
-              className="h-14 w-auto lg:h-20"
-            />
-          </a>
-
-          <button
-            ref={menuButtonRef}
-            type="button"
-            className="inline-flex size-11 items-center justify-center rounded-full text-bark hover:bg-linen lg:hidden"
-            aria-expanded={isOpen}
-            aria-controls="mobile-menu"
-            onClick={() => setIsOpen((open) => !open)}
-          >
-            {isOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-            <span className="sr-only">{isOpen ? 'Close menu' : 'Open menu'}</span>
-          </button>
-        </div>
-
-        <nav
-          id="mobile-menu"
-          aria-label="Mobile"
-          hidden={!isOpen}
-          className="border-b border-bark/10 bg-cream px-4 pb-6 lg:hidden"
+        <button
+          ref={menuButtonRef}
+          type="button"
+          className={`inline-flex size-11 items-center justify-center rounded-full transition-colors lg:hidden ${solid ? 'text-bark hover:bg-linen' : 'text-linen hover:bg-linen/15'}`}
+          aria-expanded={isOpen}
+          aria-controls="mobile-menu"
+          onClick={() => setIsOpen((open) => !open)}
         >
-          <ul className="flex flex-col py-2">
-            {navLinks.map((link) => (
-              <li key={link.id}>
-                <a
-                  href={`#${link.id}`}
-                  onClick={closeMenu}
-                  className="block py-3 text-lg font-medium text-bark hover:text-clay"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <CtaButton className="w-full" />
-        </nav>
-      </header>
+          {isOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+          <span className="sr-only">{isOpen ? 'Close menu' : 'Open menu'}</span>
+        </button>
+      </div>
 
-      {/* Desktop links: their own row under the logo, and the only part that stays stuck while scrolling. */}
-      {/* h-14 includes the borders (border-box), so the row is exactly 3.5rem. */}
-      <nav aria-label="Main" className="sticky top-0 z-50 hidden h-14 border-y border-bark/10 bg-cream lg:block">
+      <nav aria-label="Main" className="hidden h-14 lg:block">
         <ul className="mx-auto flex h-full max-w-7xl items-center justify-center gap-10 px-6">
           {navLinks.map((link) => (
             <li key={link.id}>
-              <a
-                href={`#${link.id}`}
-                className="whitespace-nowrap text-base font-medium text-stone transition-colors hover:text-clay"
-              >
+              <a href={`#${link.id}`} className={`whitespace-nowrap text-base font-medium transition-colors ${linkColor}`}>
                 {link.label}
               </a>
             </li>
           ))}
         </ul>
       </nav>
-    </>
+
+      <nav id="mobile-menu" aria-label="Mobile" hidden={!isOpen} className="border-t border-bark/10 px-4 pb-6 lg:hidden">
+        <ul className="flex flex-col py-2">
+          {navLinks.map((link) => (
+            <li key={link.id}>
+              <a href={`#${link.id}`} onClick={closeMenu} className="block py-3 text-lg font-medium text-bark hover:text-clay">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <CtaButton className="w-full" />
+      </nav>
+    </header>
   )
 }
