@@ -32,6 +32,9 @@ Run test, lint and build before calling anything done.
     phone menu is always solid. Scroll is read with `useSyncExternalStore`, not state set inside an effect.
   - `--header-height` in `index.css` must match the nav's rows. The full-screen hero pads its content by it,
     and anchor jumps stop short by it.
+  - The hero is wider than other sections and scales with the screen (`heroWidth` in `Hero.jsx`: 70% of the window,
+    at least 75rem). Its text and slide controls share that width, so their side margins match. The controls sit
+    5rem off the bottom so the host's corner badge doesn't cover them.
 - **Scrollbars are hidden** (the owner's choice) with the `no-scrollbar` utility on `html` and the destination dialog.
   Scrolling must still work by wheel, touch and keyboard.
 - **Pop-ups:** only destination details open in a dialog (`DestinationDialog`, a native `<dialog>` opened with
