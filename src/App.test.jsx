@@ -37,9 +37,10 @@ describe('App', () => {
     for (const img of document.querySelectorAll('img')) {
       expect(img).toHaveAttribute('alt')
     }
-    // 6 photos on the page, plus each destination's photo again inside its details dialog.
+    // Hero: the current slide plus the next one, ready to show (the rest render once visited).
+    // Then 4 destination cards, each with its photo again inside its details dialog, and the About photo.
     const photos = screen.getByRole('main').querySelectorAll('img')
-    expect(photos.length).toBe(10)
+    expect(photos.length).toBe(2 + 4 * 2 + 1)
     for (const img of photos) {
       expect(img.getAttribute('alt').trim()).not.toBe('')
     }

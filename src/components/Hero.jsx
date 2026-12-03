@@ -1,20 +1,71 @@
 import { hero } from '../data/content.js'
+import { useSlides } from '../hooks/useSlides.js'
+import { nextIndex } from '../utils/slides.js'
 import CtaButton from './ui/CtaButton.jsx'
 import ResponsiveImage from './ui/ResponsiveImage.jsx'
+import SlideControls from './ui/SlideControls.jsx'
 
 export default function Hero() {
+  const count = hero.images.length
+  const { current, visited, next, previous, goTo, swipeHandlers } = useSlides(count)
+  // Only render photos that have been shown, plus the next one so it's ready. Hidden-but-rendered
+  // photos would all download straight away, slowing the first page load.
+  const shouldRender = (index) => visited.has(index) || index === nextIndex(current, count)
+
   return (
     <section
       id="top"
       aria-labelledby="hero-heading"
-      className="relative isolate flex min-h-[85svh] items-end overflow-hidden px-4 pb-16 pt-32 sm:px-6 md:items-center md:pb-24"
+      className="relative isolate flex min-h-[85svh] items-end overflow-hidden px-4 pb-32 pt-32 sm:px-6 md:items-center md:pb-24"
+      {...swipeHandlers}
     >
-      <ResponsiveImage
-        image={hero.image}
-        sizes="100vw"
-        priority
-        className="absolute inset-0 -z-20 size-full object-cover object-[70%_center]"
-      />
+      {/* The carousel region covers the hero but ignores the pointer, so the headline and CTA stay clickable.
+          Its controls turn pointer events back on. */}
+      <div
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Photos"
+        className="pointer-events-none absolute inset-0"
+      >
+        {hero.images.map((image, index) => (
+          <div
+            key={image.name}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${index + 1} of ${count}`}
+            aria-hidden={index !== current}
+            className={`absolute inset-0 -z-20 transition-opacity duration-700 ${index === current ? 'opacity-100' : 'opacity-0'}`}
+          >
+            {shouldRender(index) && (
+              <ResponsiveImage
+                image={image}
+                sizes="100vw"
+                priority={index === 0}
+                className="size-full object-cover object-[70%_center]"
+              />
+            )}
+          </div>
+        ))}
+
+        <div className="pointer-events-auto absolute inset-x-0 bottom-6 px-4 sm:px-6 md:bottom-8">
+          <div className="mx-auto flex max-w-6xl md:justify-end">
+            <SlideControls
+              count={count}
+              current={current}
+              itemLabel="photo"
+              onPrevious={previous}
+              onNext={next}
+              onGoTo={goTo}
+            />
+          </div>
+        </div>
+
+        {/* Screen readers hear "Photo 2 of 4" after each change. */}
+        <p className="sr-only" aria-live="polite" aria-atomic="true">
+          Photo {current + 1} of {count}
+        </p>
+      </div>
+
       {/* Darkens the photo behind the text so it stays readable: evenly on phones, from the left on wider screens. */}
       <div
         className="absolute inset-0 -z-10 bg-bark/55 md:bg-transparent md:bg-linear-to-r md:from-bark/85 md:via-bark/45 md:to-transparent"
