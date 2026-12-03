@@ -8,8 +8,10 @@
 
 export const site = {
   name: 'Anahata Safari Retreats',
-  // Shown next to the business name, so its alt text is empty to avoid reading the name twice.
+  // Round logo in the footer, shown next to the business name, so its alt text is empty to avoid reading the name twice.
   logo: { name: 'logo', widths: [96, 192], width: 192, height: 192, alt: '' },
+  // Script logo in the nav. It *is* the business name there, so its alt text is the name.
+  scriptLogo: { name: 'logo-script', widths: [225], width: 225, height: 105, alt: 'Anahata Safari Retreats' },
   calendlyUrl: 'https://calendly.com/info-46333',
   ctaLabel: 'Book a free discovery call',
   privacyPolicyUrl: 'https://anahatasafariretreats.com/privacy-policy/',
@@ -29,14 +31,39 @@ export const hero = {
   heading: 'Planning exceptional safari retreats for you!',
   subheading:
     'Experience the serenity and beauty of a safari retreat in East Africa. All-inclusive retreat planning services for yoga teachers and wellness professionals.',
-  image: {
-    // Photo: Catherine Merlin on Unsplash (Unsplash License).
-    name: 'hero',
-    widths: [800, 1600, 2400],
-    width: 2400,
-    height: 1598,
-    alt: 'An acacia tree silhouetted against an orange sky over open savanna',
-  },
+  // Slides in order. The first is free-licensed (Unsplash) and committed. The rest are licensed stock photos
+  // generated locally by `npm run images`.
+  images: [
+    {
+      // Photo: Catherine Merlin on Unsplash (Unsplash License).
+      name: 'hero',
+      widths: [800, 1600, 2400],
+      width: 2400,
+      height: 1598,
+      alt: 'An acacia tree silhouetted against an orange sky over open savanna',
+    },
+    {
+      name: 'slide-balloons',
+      widths: [800, 1600, 2400],
+      width: 2400,
+      height: 1350,
+      alt: 'Hot-air balloons drifting over a winding river and open plains at sunrise',
+    },
+    {
+      name: 'slide-acacia-sunset',
+      widths: [800, 1600, 2400],
+      width: 2400,
+      height: 1602,
+      alt: 'A lone acacia tree beside a winding dirt track under a fiery red and orange sky',
+    },
+    {
+      name: 'slide-savanna-view',
+      widths: [800, 1600, 2400],
+      width: 2400,
+      height: 1602,
+      alt: 'A woman in a sun hat sits on a rocky outcrop looking out over acacia trees and the open savanna',
+    },
+  ],
 }
 
 export const destinationsSection = {
