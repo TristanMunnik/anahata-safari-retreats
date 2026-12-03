@@ -14,11 +14,18 @@ function subscribeToScroll(onChange) {
     window.removeEventListener('resize', onChange)
   }
 }
+// The header's fixed height, from the --header-height CSS variable (e.g. '10.5rem'). Not the element's own height,
+// which grows while the phone menu is open.
+function headerHeightPx() {
+  const root = document.documentElement
+  const rem = parseFloat(getComputedStyle(root).fontSize) || 16
+  const height = parseFloat(getComputedStyle(root).getPropertyValue('--header-height'))
+  return Number.isNaN(height) ? 0 : height * rem
+}
 function isOverHero() {
   const hero = document.getElementById('top')
-  const header = document.getElementById('site-header')
-  if (!hero || !header) return true
-  return hero.getBoundingClientRect().bottom > header.offsetHeight
+  if (!hero) return true
+  return hero.getBoundingClientRect().bottom > headerHeightPx()
 }
 
 // Layout (the same size at all times, fixed to the top so it can sit over the hero photo):
@@ -113,7 +120,13 @@ export default function Nav() {
         </ul>
       </nav>
 
-      <nav id="mobile-menu" aria-label="Mobile" hidden={!isOpen} className="border-t border-bark/10 px-4 pb-6 lg:hidden">
+      {/* Scrolls within the screen, so on short screens (a phone held sideways) every link and the CTA stay reachable. */}
+      <nav
+        id="mobile-menu"
+        aria-label="Mobile"
+        hidden={!isOpen}
+        className="no-scrollbar max-h-[calc(100svh-var(--header-height))] overflow-y-auto overscroll-contain border-t border-bark/10 px-4 pb-6 lg:hidden"
+      >
         <ul className="flex flex-col py-2">
           {navLinks.map((link) => (
             <li key={link.id}>

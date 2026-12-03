@@ -7,7 +7,12 @@ const getMenuButton = () => screen.getByRole('button', { name: /menu/i })
 const queryMobileMenu = () => screen.queryByRole('navigation', { name: 'Mobile' })
 const navState = () => document.getElementById('site-header').dataset.state
 
-// jsdom has no layout, so a stand-in hero reports where its bottom edge is on screen.
+// jsdom has no layout, so a stand-in hero reports where its bottom edge is on screen. It's removed after every
+// test (even a failing one), so it can't leak into the next test.
+afterEach(() => {
+  document.getElementById('top')?.remove()
+})
+
 function renderWithHero() {
   const hero = document.createElement('section')
   hero.id = 'top'
@@ -22,7 +27,7 @@ function renderWithHero() {
       fireEvent.scroll(window)
     })
   }
-  return { ...result, scrollHeroTo, cleanupHero: () => hero.remove() }
+  return { ...result, scrollHeroTo }
 }
 
 describe('Nav', () => {
@@ -35,7 +40,7 @@ describe('Nav', () => {
   })
 
   it('is transparent over the hero and turns solid once the hero scrolls behind it', () => {
-    const { scrollHeroTo, cleanupHero } = renderWithHero()
+    const { scrollHeroTo } = renderWithHero()
     expect(navState()).toBe('transparent')
 
     scrollHeroTo(-20) // the hero's bottom edge has passed under the nav
@@ -43,19 +48,17 @@ describe('Nav', () => {
 
     scrollHeroTo(600) // scrolled back up
     expect(navState()).toBe('transparent')
-    cleanupHero()
   })
 
   it('is solid whenever the phone menu is open, so the menu is readable', async () => {
     const user = userEvent.setup()
-    const { cleanupHero } = renderWithHero()
+    renderWithHero()
 
     await user.click(getMenuButton())
     expect(navState()).toBe('solid')
 
     await user.click(getMenuButton())
     expect(navState()).toBe('transparent')
-    cleanupHero()
   })
 
   it('opens and closes the mobile menu with the menu button', async () => {
