@@ -12,8 +12,8 @@
   --color-bark: #2e2620;
   --color-stone: #5b5048;
 
-  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Cormorant Garamond Variable', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 /* Hides a scrollbar while keeping the element scrollable (wheel, trackpad, touch and keyboard all still work).
