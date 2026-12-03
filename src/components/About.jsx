@@ -8,13 +8,12 @@ export default function About() {
         <ResponsiveImage
           image={about.image}
           sizes="(min-width: 768px) 50vw, 100vw"
-          className="aspect-[5/6] w-full rounded-[2rem] object-cover shadow-xl shadow-bark/10"
+          className="aspect-5/6 w-full rounded-sm object-cover"
         />
         <div>
-          <h2 id="about-heading" className="text-4xl font-semibold md:text-5xl">
+          <h2 id="about-heading" className="text-4xl font-semibold leading-tight md:text-6xl">
             {about.heading}
           </h2>
-          <span className="mt-4 block h-px w-16 bg-ochre" aria-hidden="true" />
           <div className="mt-6 space-y-5 text-lg leading-relaxed text-stone">
             {about.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
