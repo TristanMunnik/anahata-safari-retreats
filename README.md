@@ -41,8 +41,9 @@ npm install
 npm run dev        # http://localhost:5173
 ```
 
-> **Photos aren't included in this repo.** They're licensed stock images, so they can't be redistributed. A fresh
-> clone runs fine, but photo spots show their alt text instead of an image. With the originals in
+> **Most photos aren't included in this repo.** The destination and About photos are licensed stock images, so they
+> can't be redistributed. The free-licensed hero photo and the logo are included. A fresh clone runs fine, but the
+> other photo spots show their alt text instead of an image. With the originals in
 > `photos-original/`, `npm run images` generates the web versions.
 
 | Script | What it does |
@@ -98,6 +99,12 @@ docs/intent/               # the feature's intent and design doc
 - Preload the hero image so it shows sooner (Lighthouse estimates about 0.6 s faster)
 - Deploy a live demo and add CI (test, lint and build on each PR)
 - Self-host fonts to improve performance
+
+## Photo credits
+
+- Hero: [Acacia tree silhouetted against an african sunset](https://unsplash.com/photos/acacia-tree-silhouetted-against-an-african-sunset-Q4QXdCCbVzI)
+  by Catherine Merlin on Unsplash ([Unsplash License](https://unsplash.com/license)).
+- Destination and About photos: licensed stock images supplied by the business, not included in this repo.
 
 ## How this was built
 

@@ -16,7 +16,9 @@ const QUALITY = 75
 // `crop` (optional) cuts the photo to a new shape first. `aspect` is width / height, and `position`
 // picks which part to keep (e.g. 'left'), so a wide photo can fill a portrait slot without blurring.
 const photos = [
-  { source: 'AdobeStock_294549636.jpeg', name: 'hero', widths: [800, 1600] },
+  // Free under the Unsplash License: "Acacia tree silhouetted against an african sunset" by Catherine Merlin.
+  // Full-width hero, so it gets a larger size for wide screens.
+  { source: 'unsplash-acacia-dawn-catherine-merlin.jpg', name: 'hero', widths: [800, 1600, 2400] },
   { source: 'AdobeStock_235274956.jpeg', name: 'tanzania', widths: [600, 1200] },
   { source: 'AdobeStock_160605126.jpeg', name: 'kenya', widths: [600, 1200] },
   { source: 'AdobeStock_191611521.jpeg', name: 'uganda', widths: [600, 1200] },
