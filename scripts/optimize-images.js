@@ -38,6 +38,8 @@ const photos = [
   { source: 'AdobeStock_193813506.jpeg', name: 'bg-yoga-hills', widths: [800, 1600, 2400] },
   // Free under the Unsplash License: "Acacia trees on golden savanna" by David Clode. free-* is committed.
   { source: 'unsplash-golden-savanna-david-clode.jpg', name: 'free-savanna', widths: [800, 1600, 2400] },
+  // Free under the Unsplash License: "Illuminated safari lodge with a pool at dusk" by Rafael Peier (Tanzania).
+  { source: 'unsplash-lodge-dusk-rafael-peier.jpg', name: 'free-lodge-dusk', widths: [800, 1600, 2400] },
 ]
 
 const logo = { source: 'ASR Logo.jpg', name: 'logo', widths: [96, 192] }

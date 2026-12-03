@@ -18,7 +18,7 @@ const [freeHero, ...stockSlides] = hero.images
 // Photos that show content, so they need a description.
 const photos = [...hero.images, about.image, ...destinations.map((d) => d.image)]
 // Photos used purely as backgrounds behind text.
-const backgrounds = [howItWorks.background, testimonialsSection.background, contact.background]
+const backgrounds = [whyChooseUs.background, howItWorks.background, testimonialsSection.background, contact.background]
 
 // Committed to the repo: the logos and the free-licensed (Unsplash) photos. Always checked.
 const committedImages = [
@@ -27,6 +27,7 @@ const committedImages = [
   site.scriptLogos.dark,
   freeHero,
   testimonialsSection.background,
+  whyChooseUs.background,
 ]
 
 // Licensed stock photos aren't in the repo. They're generated locally with `npm run images`. On a fresh
