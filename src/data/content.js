@@ -181,6 +181,8 @@ export const destinations = [
 // Transcribed from the "Why Choose Us" image on the live site.
 export const whyChooseUs = {
   heading: 'Why Choose Us?',
+  // Background photo behind the cards: decorative. Photo: Rafael Peier on Unsplash (Unsplash License).
+  background: { name: 'free-lodge-dusk', widths: [800, 1600, 2400], width: 2400, height: 1601, alt: '', decorative: true },
   problemsHeading: 'Does this sound like you?',
   solutionsHeading: 'Skip to the fun part',
   pairs: [

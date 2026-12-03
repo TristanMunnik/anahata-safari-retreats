@@ -21,7 +21,8 @@ const overlayClasses = {
   'bark-strong': 'bg-bark/75 md:bg-linear-to-r md:from-bark/90 md:via-bark/75 md:to-bark/65',
 }
 
-// `introLayout`: 'beside' puts a long intro next to the heading on wide screens, and 'below' suits a short line.
+// `intro` is text or short inline content (it renders inside a <p>). `introLayout`: 'beside' puts a long intro next to the
+// heading on wide screens, and 'below' suits a short line.
 // `background` (optional): a decorative full-width photo behind the section, darkened by `overlay`. Use with tone="dark".
 // The section also gets a dark background color, so the light text stays readable if the photo is missing
 // (stock photos aren't in the repo, so a fresh clone has none).
