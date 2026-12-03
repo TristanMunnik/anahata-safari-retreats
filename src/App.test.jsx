@@ -33,14 +33,14 @@ describe('App', () => {
 
   it('gives every image an alt attribute and every photo in the main content a description', () => {
     render(<App />)
-    // The logo sits next to the business name, so it's intentionally decorative (alt="").
+    // The round footer logo sits next to the business name, so it's intentionally decorative (alt="").
     for (const img of document.querySelectorAll('img')) {
       expect(img).toHaveAttribute('alt')
     }
-    // Hero: the current slide plus the next one, ready to show (the rest render once visited).
+    // Hero: the current slide plus both neighbours, ready to show (the rest render once visited).
     // Then 4 destination cards, each with its photo again inside its details dialog, and the About photo.
     const photos = screen.getByRole('main').querySelectorAll('img')
-    expect(photos.length).toBe(2 + 4 * 2 + 1)
+    expect(photos.length).toBe(3 + 4 * 2 + 1)
     for (const img of photos) {
       expect(img.getAttribute('alt').trim()).not.toBe('')
     }

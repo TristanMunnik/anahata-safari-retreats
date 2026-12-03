@@ -1,6 +1,6 @@
 import { hero } from '../data/content.js'
 import { useSlides } from '../hooks/useSlides.js'
-import { nextIndex } from '../utils/slides.js'
+import { nextIndex, previousIndex } from '../utils/slides.js'
 import CtaButton from './ui/CtaButton.jsx'
 import ResponsiveImage from './ui/ResponsiveImage.jsx'
 import SlideControls from './ui/SlideControls.jsx'
@@ -8,9 +8,10 @@ import SlideControls from './ui/SlideControls.jsx'
 export default function Hero() {
   const count = hero.images.length
   const { current, visited, next, previous, goTo, swipeHandlers } = useSlides(count)
-  // Only render photos that have been shown, plus the next one so it's ready. Hidden-but-rendered
-  // photos would all download straight away, slowing the first page load.
-  const shouldRender = (index) => visited.has(index) || index === nextIndex(current, count)
+  // Only render photos that have been shown, plus both neighbours so Next and Previous never show a blank
+  // hero. Hidden-but-rendered photos would all download straight away, slowing the first page load.
+  const shouldRender = (index) =>
+    visited.has(index) || index === nextIndex(current, count) || index === previousIndex(current, count)
 
   return (
     <section

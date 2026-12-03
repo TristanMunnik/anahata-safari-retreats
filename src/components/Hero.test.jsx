@@ -39,8 +39,10 @@ describe('Hero slider', () => {
     expect(screen.getByText(`Photo 3 of ${count}`)).toBeInTheDocument()
   })
 
-  it('only renders photos that have been shown, plus the next one', () => {
+  it('only renders photos that have been shown, plus both neighbours', () => {
     const { container } = render(<Hero />)
-    expect(container.querySelectorAll('img')).toHaveLength(2)
+    const rendered = [...container.querySelectorAll('img')].map((img) => img.getAttribute('alt'))
+    // Current (first), next (second) and previous (last, since it wraps around).
+    expect(rendered).toEqual([hero.images[0].alt, hero.images[1].alt, hero.images[count - 1].alt])
   })
 })
