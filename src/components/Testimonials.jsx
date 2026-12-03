@@ -13,7 +13,7 @@ function Testimonial({ testimonial, featured = false }) {
       >
         <p>{testimonial.quote}</p>
       </blockquote>
-      <figcaption className="mt-5 text-sand/85">
+      <figcaption className="mt-5 text-sand">
         {testimonial.name}, {testimonial.location}
       </figcaption>
     </figure>

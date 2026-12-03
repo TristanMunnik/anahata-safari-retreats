@@ -9,7 +9,7 @@ const spacingClasses = {
 
 const toneClasses = {
   light: { heading: 'text-bark', intro: 'text-stone' },
-  dark: { heading: 'text-linen', intro: 'text-sand/85' },
+  dark: { heading: 'text-linen', intro: 'text-sand' },
 }
 
 // `introLayout`: 'beside' puts a long intro next to the heading on wide screens, and 'below' suits a short line.
