@@ -1,20 +1,10 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Menu, X } from 'lucide-react'
 import { navLinks, site } from '../data/content.js'
-import { DARK_TEXT_FROM, FADE_PORTION, MAX_BLUR_PX, navSolidity } from '../utils/navProgress.js'
+import { DARK_TEXT_FROM, MAX_BLUR_PX, navSolidity } from '../utils/navProgress.js'
 import CtaButton from './ui/CtaButton.jsx'
 import ResponsiveImage from './ui/ResponsiveImage.jsx'
 
-// How far the visitor has scrolled through the hero, read straight from the page and re-read on scroll and
-// resize. useSyncExternalStore is React's built-in way to subscribe to something outside React, like this.
-function subscribeToScroll(onChange) {
-  window.addEventListener('scroll', onChange, { passive: true })
-  window.addEventListener('resize', onChange)
-  return () => {
-    window.removeEventListener('scroll', onChange)
-    window.removeEventListener('resize', onChange)
-  }
-}
 // The header's fixed height, from the --header-height CSS variable (e.g. '10.5rem'). Not the element's own height,
 // which grows while the phone menu is open.
 function headerHeightPx() {
@@ -23,11 +13,45 @@ function headerHeightPx() {
   const height = parseFloat(getComputedStyle(root).getPropertyValue('--header-height'))
   return Number.isNaN(height) ? 0 : height * rem
 }
-function readSolidity() {
+
+// How far to scroll before the nav is fully solid: until the hero headline's top edge reaches the nav's bottom
+// edge. Measured from the real layout, so it's right at every screen size (on a short screen the headline sits
+// just under the nav, so the fade is quick). Cached, so each scroll only reads window.scrollY.
+let fadeDistance = null
+function measureFadeDistance() {
   const hero = document.getElementById('top')
-  if (!hero) return 1
-  const scrolled = -hero.getBoundingClientRect().top
-  return navSolidity(scrolled, (hero.offsetHeight - headerHeightPx()) * FADE_PORTION)
+  const heading = document.getElementById('hero-heading')
+  if (!hero || !heading) {
+    fadeDistance = 0
+    return
+  }
+  const headingOffset = heading.getBoundingClientRect().top - hero.getBoundingClientRect().top
+  fadeDistance = headingOffset - headerHeightPx()
+}
+
+// useSyncExternalStore is React's built-in way to subscribe to something outside React, like scroll position.
+// The layout is re-measured when it can change: on resize, after the page loads and when web fonts arrive.
+function subscribeToScroll(onChange) {
+  const remeasure = () => {
+    measureFadeDistance()
+    onChange()
+  }
+  measureFadeDistance()
+  window.addEventListener('scroll', onChange, { passive: true })
+  window.addEventListener('resize', remeasure)
+  window.addEventListener('load', remeasure)
+  document.fonts?.addEventListener('loadingdone', remeasure)
+  return () => {
+    window.removeEventListener('scroll', onChange)
+    window.removeEventListener('resize', remeasure)
+    window.removeEventListener('load', remeasure)
+    document.fonts?.removeEventListener('loadingdone', remeasure)
+  }
+}
+function readSolidity() {
+  if (!document.getElementById('top')) return 1
+  if (fadeDistance === null) measureFadeDistance()
+  return navSolidity(window.scrollY, fadeDistance)
 }
 
 // Layout (the same size at all times, fixed to the top so it can sit over the hero photo):
@@ -35,9 +59,9 @@ function readSolidity() {
 // - Desktop (lg+): a 7rem centered logo row plus a 3.5rem links row.
 // These heights must match --header-height in index.css.
 // At the very top it's transparent with a white logo and links. As soon as the visitor scrolls, the cream
-// background fades in, what's behind the nav blurs, and the logos cross-fade, reaching fully solid over the first
-// part of the hero (FADE_PORTION). The links switch to dark halfway, once the background is light enough for dark text. The open phone
-// menu is always fully solid.
+// background fades in, what's behind the nav blurs and the logos cross-fade. It's fully solid by the time the
+// hero headline reaches it. The links stay white (with a soft shadow) until the background is cream enough for
+// dark text to pass contrast (DARK_TEXT_FROM). The open phone menu is always fully solid.
 export default function Nav() {
   const [isOpen, setIsOpen] = useState(false)
   const menuButtonRef = useRef(null)
@@ -69,8 +93,11 @@ export default function Nav() {
   }, [isOpen])
 
   const closeMenu = () => setIsOpen(false)
-  const linkColor = darkText ? 'text-stone hover:text-clay' : 'text-linen hover:text-sand'
+  // While white, the links and icon get a soft dark shadow, so they stay legible as the cream comes in behind them.
+  const linkColor = darkText ? 'text-stone hover:text-clay' : 'text-linen text-shadow-sm text-shadow-bark/60 hover:text-sand'
   const percent = `${solidity * 100}%`
+  // No filter at all until scrolling starts: even blur(0px) makes the browser keep an extra compositing layer.
+  const blur = solidity > 0 ? `blur(${solidity * MAX_BLUR_PX}px)` : undefined
 
   return (
     // The background and border follow the scroll directly (no transition), so the fade tracks the visitor's
@@ -82,8 +109,8 @@ export default function Nav() {
       style={{
         backgroundColor: `color-mix(in srgb, var(--color-cream) ${percent}, transparent)`,
         borderColor: `color-mix(in srgb, var(--color-bark) ${solidity * 10}%, transparent)`,
-        backdropFilter: `blur(${solidity * MAX_BLUR_PX}px)`,
-        WebkitBackdropFilter: `blur(${solidity * MAX_BLUR_PX}px)`,
+        backdropFilter: blur,
+        WebkitBackdropFilter: blur,
       }}
     >
       <a
@@ -114,7 +141,7 @@ export default function Nav() {
         <button
           ref={menuButtonRef}
           type="button"
-          className={`inline-flex size-11 items-center justify-center rounded-full transition-colors lg:hidden ${darkText ? 'text-bark hover:bg-linen' : 'text-linen hover:bg-linen/15'}`}
+          className={`inline-flex size-11 items-center justify-center rounded-full transition-colors lg:hidden ${darkText ? 'text-bark hover:bg-linen' : 'text-linen drop-shadow-sm drop-shadow-bark/60 hover:bg-linen/15'}`}
           aria-expanded={isOpen}
           aria-controls="mobile-menu"
           onClick={() => setIsOpen((open) => !open)}

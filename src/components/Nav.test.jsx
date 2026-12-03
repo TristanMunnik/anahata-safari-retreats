@@ -7,29 +7,32 @@ const getMenuButton = () => screen.getByRole('button', { name: /menu/i })
 const queryMobileMenu = () => screen.queryByRole('navigation', { name: 'Mobile' })
 const solidity = () => Number(document.getElementById('site-header').dataset.solidity)
 
-// jsdom has no layout, so a stand-in 800px hero reports how far it has scrolled up the screen. (jsdom also has no
-// CSS variables, so the header height reads as 0 and the fade runs over FADE_PORTION of the 800px hero: 280px.) It's removed
-// after every test (even a failing one), so it can't leak into the next test.
+// jsdom has no layout, so a stand-in hero says where its headline sits: 500px below the hero's top. (jsdom also
+// has no CSS variables, so the header height reads as 0 and the fade runs over the full 500px.) The page's scroll
+// position is set directly. Both are reset after every test (even a failing one), so nothing leaks.
 afterEach(() => {
   document.getElementById('top')?.remove()
+  window.scrollY = 0
 })
 
 function renderWithHero() {
   const hero = document.createElement('section')
   hero.id = 'top'
-  let heroTop = 0
-  hero.getBoundingClientRect = () => ({ top: heroTop, bottom: heroTop + 800 })
-  Object.defineProperty(hero, 'offsetHeight', { value: 800 })
+  hero.getBoundingClientRect = () => ({ top: 0 })
+  const heading = document.createElement('h1')
+  heading.id = 'hero-heading'
+  heading.getBoundingClientRect = () => ({ top: 500 })
+  hero.append(heading)
   document.body.append(hero)
 
   const result = render(<Nav />)
-  const scrollBy = (pixels) => {
-    heroTop = -pixels
+  const scrollTo = (pixels) => {
+    window.scrollY = pixels
     act(() => {
       fireEvent.scroll(window)
     })
   }
-  return { ...result, scrollBy }
+  return { ...result, scrollTo }
 }
 
 describe('Nav', () => {
@@ -41,24 +44,35 @@ describe('Nav', () => {
     expect(within(logoLink).getByRole('img')).toHaveAttribute('src', '/images/logo-script-light-450.webp')
   })
 
-  it('starts transparent and turns solid gradually as the visitor scrolls through the hero', () => {
-    const { scrollBy } = renderWithHero()
+  it('starts transparent and turns solid gradually, finishing as the headline reaches the nav', () => {
+    const { scrollTo } = renderWithHero()
     expect(solidity()).toBe(0)
 
-    scrollBy(28) // the moment scrolling starts, it begins to fill in
+    scrollTo(50) // the moment scrolling starts, it begins to fill in
     expect(solidity()).toBe(0.1)
 
-    scrollBy(140) // halfway through the fade
+    scrollTo(250) // halfway to the headline
     expect(solidity()).toBe(0.5)
 
-    scrollBy(280) // the fade is complete, well before the hero has scrolled away
+    scrollTo(500) // the headline has reached the nav
     expect(solidity()).toBe(1)
 
-    scrollBy(900) // further down the page it stays solid
+    scrollTo(2000) // further down the page it stays solid
     expect(solidity()).toBe(1)
 
-    scrollBy(0) // back at the top
+    scrollTo(0) // back at the top
     expect(solidity()).toBe(0)
+  })
+
+  it('keeps the links white until the nav is cream enough for dark text', () => {
+    const { scrollTo } = renderWithHero()
+    const link = () => screen.getByRole('link', { name: 'Packages' })
+
+    scrollTo(300) // 60% solid: still white
+    expect(link()).toHaveClass('text-linen')
+
+    scrollTo(400) // 80% solid: dark
+    expect(link()).toHaveClass('text-stone')
   })
 
   it('is solid whenever the phone menu is open, so the menu is readable', async () => {

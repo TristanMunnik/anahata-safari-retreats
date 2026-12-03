@@ -1,7 +1,7 @@
 import { navSolidity } from './navProgress.js'
 
 describe('navSolidity', () => {
-  it('is 0 at the very top and 1 once the hero has scrolled behind the nav', () => {
+  it('is 0 at the very top and 1 after scrolling the full distance', () => {
     expect(navSolidity(0, 600)).toBe(0)
     expect(navSolidity(600, 600)).toBe(1)
   })
