@@ -19,6 +19,10 @@ const photos = [
   // Free under the Unsplash License: "Acacia tree silhouetted against an african sunset" by Catherine Merlin.
   // Full-width hero, so it gets a larger size for wide screens.
   { source: 'unsplash-acacia-dawn-catherine-merlin.jpg', name: 'hero', widths: [800, 1600, 2400] },
+  // More hero slides. These are licensed stock photos, so they're named slide-* (not hero-*) to stay out of git.
+  { source: 'AdobeStock_292354085.jpeg', name: 'slide-balloons', widths: [800, 1600, 2400] },
+  { source: 'AdobeStock_288288718.jpeg', name: 'slide-acacia-sunset', widths: [800, 1600, 2400] },
+  { source: 'AdobeStock_294549636.jpeg', name: 'slide-savanna-view', widths: [800, 1600, 2400] },
   { source: 'AdobeStock_235274956.jpeg', name: 'tanzania', widths: [600, 1200] },
   { source: 'AdobeStock_160605126.jpeg', name: 'kenya', widths: [600, 1200] },
   { source: 'AdobeStock_191611521.jpeg', name: 'uganda', widths: [600, 1200] },
@@ -33,7 +37,11 @@ const photos = [
 
 const logo = { source: 'ASR Logo.jpg', name: 'logo', widths: [96, 192] }
 
-async function savePhoto({ source, name, widths, crop }) {
+// The script logo from the original site (a 225×105 screenshot). It's kept at its own size, since
+// enlarging it would only blur it, and saved at high quality because thin script lines show artifacts.
+const scriptLogo = { source: 'screenshot-2026-12-03-154154LOGO.png', name: 'logo-script', widths: [225], quality: 92 }
+
+async function savePhoto({ source, name, widths, crop, quality = QUALITY }) {
   const input = path.join(SOURCE_DIR, source)
 
   for (const width of widths) {
@@ -42,7 +50,7 @@ async function savePhoto({ source, name, widths, crop }) {
     const resize = crop
       ? { width, height: Math.round(width / crop.aspect), fit: 'cover', position: crop.position }
       : { width }
-    const info = await sharp(input).rotate().resize(resize).webp({ quality: QUALITY }).toFile(output)
+    const info = await sharp(input).rotate().resize(resize).webp({ quality }).toFile(output)
     console.log(`${output}  ${info.width}x${info.height}  ${Math.round(info.size / 1024)} KB`)
   }
 }
@@ -72,7 +80,7 @@ async function saveFavicons() {
 }
 
 await mkdir(OUTPUT_DIR, { recursive: true })
-for (const photo of [...photos, logo]) {
+for (const photo of [...photos, logo, scriptLogo]) {
   await savePhoto(photo)
 }
 await saveFavicons()

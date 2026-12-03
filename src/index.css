@@ -3,6 +3,7 @@
 /* Design tokens: every color and font used on the site is defined here. */
 @theme {
   --color-sand: #f7f1e8;
+  --color-cream: #faefd8; /* the script logo's background, used for the nav */
   --color-linen: #fbf8f3;
   --color-clay: #9c5b3b;
   --color-clay-dark: #7e4529;
@@ -15,16 +16,37 @@
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
+/* Hides a scrollbar while keeping the element scrollable (wheel, trackpad, touch and keyboard all still work).
+   Firefox uses scrollbar-width. Chrome, Edge and Safari use the ::-webkit-scrollbar pseudo-element. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 @layer base {
+  /* Header heights, matching the rows in Nav.jsx. --header-height is everything above the hero (so the hero can
+     fill the rest of the screen). --sticky-height is the part that stays stuck while scrolling (so anchor jumps
+     don't land under it). Phones: one sticky 5rem bar. Desktop: a 7rem logo row that scrolls away, plus a
+     3.5rem sticky links row. */
+  :root {
+    --header-height: 5rem;
+    --sticky-height: 5rem;
+  }
+  @media (width >= 64rem) {
+    :root {
+      --header-height: 10.5rem;
+      --sticky-height: 3.5rem;
+    }
+  }
+
   html {
+    @apply no-scrollbar;
     scroll-behavior: smooth;
   }
 
-  /* Stop the page behind an open destination dialog from scrolling. The stable gutter keeps space for the
-     scrollbar, so the page doesn't jump sideways when the scrollbar disappears. */
-  html {
-    scrollbar-gutter: stable;
-  }
+  /* Stop the page behind an open destination dialog from scrolling. */
   html:has(dialog[open]) {
     overflow: hidden;
   }
@@ -51,9 +73,13 @@
     @apply font-serif;
   }
 
-  /* Keeps section headings visible below the sticky header after an anchor jump. */
+  /* Keeps section headings visible below the sticky bar after an anchor jump, with a little breathing room. */
   section[id] {
-    scroll-margin-top: 5rem;
+    scroll-margin-top: calc(var(--sticky-height) + 1rem);
+  }
+  /* The logo links to #top. Offsetting by the whole header brings the logo row back into view (the true top). */
+  #top {
+    scroll-margin-top: var(--header-height);
   }
 
   :focus-visible {

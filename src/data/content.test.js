@@ -13,13 +13,18 @@ import {
 import { existsSync } from 'node:fs'
 import sharp from 'sharp'
 
-const photos = [hero.image, about.image, ...destinations.map((d) => d.image)]
+const [freeHero, ...stockSlides] = hero.images
+const photos = [...hero.images, about.image, ...destinations.map((d) => d.image)]
 
-// The photos are licensed stock images, so they aren't in the repo. They're generated locally with
-// `npm run images`. On a fresh clone none exist, so only the logo (which is committed) can be checked.
-// Once any photo has been generated, every photo is checked, so a missing or wrong-sized one still fails.
-const photosGenerated = photos.some((p) => existsSync(`public/images/${p.name}-${p.widths[0]}.webp`))
-const allImages = photosGenerated ? [site.logo, ...photos] : [site.logo]
+// Committed to the repo: the logos and the free-licensed (Unsplash) first hero photo. Always checked.
+const committedImages = [site.logo, site.scriptLogo, freeHero]
+
+// Licensed stock photos aren't in the repo. They're generated locally with `npm run images`. On a fresh
+// clone none exist, so they're skipped. Once any has been generated, all of them are checked, so a missing
+// or wrong-sized one still fails.
+const stockImages = [...stockSlides, about.image, ...destinations.map((d) => d.image)]
+const stockGenerated = stockImages.some((p) => existsSync(`public/images/${p.name}-${p.widths[0]}.webp`))
+const allImages = stockGenerated ? [...committedImages, ...stockImages] : committedImages
 
 describe('site content', () => {
   it('has the four destinations, each with highlights, best time and trip length', () => {

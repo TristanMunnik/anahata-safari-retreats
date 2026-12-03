@@ -27,7 +27,7 @@ export default function DestinationDialog({ destination, ref, onClose }) {
       aria-labelledby={headingId}
       onClose={onClose}
       onClick={closeOnBackdropClick}
-      className="m-auto max-h-[90svh] w-[min(100%-2rem,48rem)] overflow-y-auto rounded-md bg-linen p-0 text-bark shadow-2xl backdrop:bg-bark/70"
+      className="no-scrollbar m-auto max-h-[90svh] w-[min(100%-2rem,48rem)] overflow-y-auto rounded-md bg-linen p-0 text-bark shadow-2xl backdrop:bg-bark/70"
     >
       <div className="relative">
         <ResponsiveImage
