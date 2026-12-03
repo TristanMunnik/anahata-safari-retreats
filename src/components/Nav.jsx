@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { navLinks, site } from '../data/content.js'
 import CtaButton from './ui/CtaButton.jsx'
+import ResponsiveImage from './ui/ResponsiveImage.jsx'
 
 export default function Nav() {
   const [isOpen, setIsOpen] = useState(false)
@@ -42,11 +43,16 @@ export default function Nav() {
       </a>
 
       <nav aria-label="Main" className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:h-20">
-        <a href="#top" className="whitespace-nowrap font-serif text-2xl font-semibold text-bark" onClick={closeMenu}>
+        <a
+          href="#top"
+          className="flex items-center gap-3 whitespace-nowrap font-serif text-xl font-semibold text-bark sm:text-2xl lg:text-xl"
+          onClick={closeMenu}
+        >
+          <ResponsiveImage image={site.logo} sizes="48px" className="size-10 shrink-0 rounded-full" />
           {site.name}
         </a>
 
-        <ul className="hidden items-center gap-5 lg:flex">
+        <ul className="hidden items-center gap-4 lg:flex">
           {navLinks.map((link) => (
             <li key={link.id}>
               <a href={`#${link.id}`} className="whitespace-nowrap text-sm font-medium text-stone transition-colors hover:text-clay">

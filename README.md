@@ -41,6 +41,10 @@ npm install
 npm run dev        # http://localhost:5173
 ```
 
+> **Photos aren't included in this repo.** They're licensed stock images, so they can't be redistributed. A fresh
+> clone runs fine, but photo spots show their alt text instead of an image. With the originals in
+> `photos-original/`, `npm run images` generates the web versions.
+
 | Script | What it does |
 |---|---|
 | `npm run dev` | Start the dev server |
@@ -68,10 +72,12 @@ docs/intent/               # the feature's intent and design doc
 ## Editing content and images
 
 - **Text:** edit `src/data/content.js`. Components never hard-code copy.
-- **Photos:** the images in `public/images/` are labelled placeholders. To use a real photo:
-  1. Add it to `public/images/` (for example `destination-kenya.jpg`).
-  2. Update its `src` in `content.js`.
-  3. Rewrite its `alt` text to describe the real photo (remove the "Placeholder for a photo of" prefix).
+- **Photos:** full-size originals go in `photos-original/` (git ignores them). `npm run images` turns them into
+  small WebP files in `public/images/`, at two widths each, with location metadata removed. To change a photo:
+  1. Put the original in `photos-original/`.
+  2. Point its entry in `scripts/optimize-images.js` at the new file. A `crop` option fits wide photos into portrait slots.
+  3. Run `npm run images`.
+  4. Update its `width`, `height` and `alt` in `content.js`. The tests fail if a file is missing or the size doesn't match.
 
 ## Key decisions
 
@@ -82,11 +88,14 @@ docs/intent/               # the feature's intent and design doc
 - **The form is honest.** It isn't connected to a service yet, so the success message says so rather than pretending
   the enquiry was sent.
 - **No prices.** The business discusses pricing on the discovery call, so packages list features only.
+- **Responsive images.** Each photo comes in two widths with `srcset` and `sizes`, so phones download the small one.
+  Every `<img>` has `width` and `height`, so the page never jumps while images load (Lighthouse layout shift: 0).
+  The originals totalled about 60 MB, and the whole page now weighs about 460 KB.
 
 ## Roadmap
 
 - Connect the enquiry form (e.g. Formspree or Netlify Forms)
-- Swap in the real photos and logo
+- Preload the hero image so it shows sooner (Lighthouse estimates about 0.6 s faster)
 - Deploy a live demo and add CI (test, lint and build on each PR)
 - Self-host fonts to improve performance
 

@@ -24,3 +24,8 @@ Thumbs.db
 # Original full-size photos (web versions live in public/images)
 photos-original/*
 !photos-original/README.md
+
+# Web versions of licensed stock photos: generated locally with `npm run images`.
+# The logo and favicons are the business's own, so they stay in git.
+public/images/*.webp
+!public/images/logo-*.webp

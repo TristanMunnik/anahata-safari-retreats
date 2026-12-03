@@ -17,8 +17,8 @@ export default function App() {
         <Hero />
         <Destinations />
         <WhyChooseUs />
-        <Packages />
         <HowItWorks />
+        <Packages />
         <Testimonials />
         <About />
         <Contact />

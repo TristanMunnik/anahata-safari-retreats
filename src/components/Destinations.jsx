@@ -1,5 +1,6 @@
 import { CalendarDays, Check, Sun } from 'lucide-react'
 import { destinations, destinationsSection } from '../data/content.js'
+import ResponsiveImage from './ui/ResponsiveImage.jsx'
 import Section from './ui/Section.jsx'
 
 export default function Destinations() {
@@ -12,12 +13,9 @@ export default function Destinations() {
             aria-labelledby={`${destination.id}-name`}
             className="flex flex-col overflow-hidden rounded-3xl bg-sand shadow-sm ring-1 ring-bark/5"
           >
-            <img
-              src={destination.image.src}
-              alt={destination.image.alt}
-              width="1200"
-              height="800"
-              loading="lazy"
+            <ResponsiveImage
+              image={destination.image}
+              sizes="(min-width: 768px) 50vw, 100vw"
               className="aspect-[3/2] w-full object-cover"
             />
             <div className="flex flex-1 flex-col gap-6 p-6 sm:p-8">

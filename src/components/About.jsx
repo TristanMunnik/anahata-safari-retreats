@@ -1,15 +1,13 @@
 import { about } from '../data/content.js'
+import ResponsiveImage from './ui/ResponsiveImage.jsx'
 
 export default function About() {
   return (
     <section id="about" aria-labelledby="about-heading" className="px-4 py-20 sm:px-6 md:py-28">
       <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2 md:gap-16">
-        <img
-          src={about.image.src}
-          alt={about.image.alt}
-          width="1000"
-          height="1200"
-          loading="lazy"
+        <ResponsiveImage
+          image={about.image}
+          sizes="(min-width: 768px) 50vw, 100vw"
           className="aspect-[5/6] w-full rounded-[2rem] object-cover shadow-xl shadow-bark/10"
         />
         <div>

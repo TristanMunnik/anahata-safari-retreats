@@ -13,13 +13,13 @@ const icons = {
 
 export default function HowItWorks() {
   return (
-    <Section id="how-it-works" heading={howItWorks.heading} intro={howItWorks.intro}>
+    <Section id="how-it-works" heading={howItWorks.heading} intro={howItWorks.intro} className="bg-linen">
       <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
         {howItWorks.steps.map((step, index) => {
           const Icon = icons[step.icon]
 
           return (
-            <li key={step.text} className="flex flex-col items-center rounded-3xl bg-linen p-6 text-center ring-1 ring-bark/5">
+            <li key={step.text} className="flex flex-col items-center rounded-3xl bg-sand p-6 text-center ring-1 ring-bark/5">
               <span className="flex size-14 items-center justify-center rounded-full bg-clay/10 text-clay">
                 <Icon className="size-6" aria-hidden="true" />
               </span>

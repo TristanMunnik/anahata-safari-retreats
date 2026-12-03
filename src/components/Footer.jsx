@@ -1,5 +1,6 @@
 import { contact, navLinks, site } from '../data/content.js'
 import InstagramIcon from './ui/InstagramIcon.jsx'
+import ResponsiveImage from './ui/ResponsiveImage.jsx'
 
 export default function Footer() {
   const year = new Date().getFullYear()
@@ -8,7 +9,10 @@ export default function Footer() {
     <footer className="bg-bark px-4 py-14 text-sand sm:px-6">
       <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-3">
         <div>
-          <p className="font-serif text-2xl font-semibold">{site.name}</p>
+          <p className="flex items-center gap-3 font-serif text-2xl font-semibold">
+            <ResponsiveImage image={site.logo} sizes="64px" className="size-16 rounded-full" />
+            {site.name}
+          </p>
           <a
             href={contact.instagram.url}
             target="_blank"
