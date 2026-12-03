@@ -42,28 +42,38 @@ const photos = [
 
 const logo = { source: 'ASR Logo.jpg', name: 'logo', widths: [96, 192] }
 
-// The script logo from the original site is a 225×105 screenshot: black ink on a beige box. To sit on any
-// background, its beige is removed. How dark each pixel is becomes its opacity, so the ink stays and the
-// beige disappears. It's enlarged 2× first (smoother edges at its bigger display size), then saved in white
-// (for over photos) and in dark bark (for the cream nav).
+// The script logo is saved in white (for over photos) and in dark bark (for the cream nav), each with a
+// transparent background, at a fixed width with the source's own proportions.
+// - The current source is a screenshot: black ink on a solid beige box. How dark each pixel is becomes its
+//   opacity, so the ink stays and the beige disappears.
+// - If it's replaced with a logo that already has a transparent background (PNG or SVG), that transparency
+//   is used directly.
+// If the source's proportions change, update the logo's height in content.js (a test checks it).
 const scriptLogo = {
   source: 'screenshot-2026-12-03-154154LOGO.png',
   width: 450,
-  height: 210,
   colors: { light: { r: 251, g: 248, b: 243 }, dark: { r: 46, g: 38, b: 32 } },
 }
 
 async function saveTransparentLogos() {
-  const { source, width, height, colors } = scriptLogo
-  // Greyscale, inverted (ink becomes bright), then stretched so the beige (about 15 after inverting) maps to 0
-  // and full ink to 255. That gives the opacity for each pixel.
-  const opacity = await sharp(path.join(SOURCE_DIR, source))
-    .resize(width, height, { kernel: 'lanczos3' })
-    .greyscale()
-    .negate()
-    .linear(255 / 225, (-15 * 255) / 225)
-    .raw()
-    .toBuffer()
+  const { source, width, colors } = scriptLogo
+  const input = path.join(SOURCE_DIR, source)
+  const { width: sourceWidth, height: sourceHeight, hasAlpha } = await sharp(input).metadata()
+  const height = Math.round((width / sourceWidth) * sourceHeight)
+  const resized = sharp(input).resize(width, height, { kernel: 'lanczos3' })
+
+  const opacity = hasAlpha
+    ? // Already transparent: keep its own alpha channel.
+      await resized.extractChannel('alpha').raw().toBuffer()
+    : // Ink on a light box: greyscale, invert (ink becomes bright), then stretch so the background (about 15
+      // after inverting) maps to fully transparent and full ink to fully opaque.
+      await resized
+        .removeAlpha()
+        .greyscale()
+        .negate()
+        .linear(255 / 225, (-15 * 255) / 225)
+        .raw()
+        .toBuffer()
 
   for (const [variant, background] of Object.entries(colors)) {
     const output = path.join(OUTPUT_DIR, `logo-script-${variant}-${width}.webp`)
@@ -71,7 +81,7 @@ async function saveTransparentLogos() {
       .joinChannel(opacity, { raw: { width, height, channels: 1 } })
       .webp({ quality: 92, alphaQuality: 100 })
       .toFile(output)
-    console.log(`${output}  transparent`)
+    console.log(`${output}  ${width}x${height} transparent`)
   }
 }
 
