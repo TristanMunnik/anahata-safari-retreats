@@ -28,8 +28,9 @@ and calls to action, in a codebase that's easy to keep improving.
 | The Kenya, Uganda and Rwanda photos all have the alt text "Tanzania" | Accurate alt text for every image |
 | The hero copy appears three times, and the How It Works intro repeats copy from other sections | Repeated copy removed |
 
-**Results:** Lighthouse scores 100 for accessibility, best practices and SEO, and 95+ for performance. The page has
-no horizontal scroll from 320px up.
+**Results:** Lighthouse scores 100 for accessibility, best practices and SEO, with zero layout shift. Performance is
+in the high 80s on Lighthouse's simulated slow mobile connection, held back by the headline only appearing once
+React has run (see the roadmap). The page has no horizontal scroll from 320px up.
 
 ## Tech stack
 
@@ -157,8 +158,9 @@ docs/intent/               # each feature's intent and design doc
 
 ## Roadmap
 
+- Pre-render the page's HTML at build time, so the headline is in the page before any JavaScript runs (the main
+  remaining performance gain: Lighthouse's largest-paint time is limited by React rendering in the browser)
 - Custom domain on Netlify
-- Preload the first hero photo so it shows sooner
 - A photo of the founders for the About section
 
 ## Photo credits
