@@ -13,16 +13,18 @@ export default function WhyChooseUs() {
       spacing="loose"
       background={whyChooseUs.background}
       overlay="bark"
-    >
-      {/* A lead-in, so the before/after structure of the cards is clear at a glance. */}
-      <p className="-mt-4 mb-10 flex flex-wrap items-baseline gap-x-3 font-serif text-2xl md:-mt-8 md:text-3xl">
-        <span className="italic text-sand">{whyChooseUs.problemsHeading}</span>
-        <span className="text-ochre" aria-hidden="true">
-          →
+      introLayout="below"
+      // The intro is a lead-in, so the before/after structure of the cards is clear at a glance.
+      intro={
+        <span className="flex flex-wrap items-baseline gap-x-3 font-serif text-2xl md:text-3xl">
+          <span className="italic text-sand">{whyChooseUs.problemsHeading}</span>
+          <span className="text-ochre" aria-hidden="true">
+            →
+          </span>
+          <span className="text-linen">{whyChooseUs.solutionsHeading}</span>
         </span>
-        <span className="text-linen">{whyChooseUs.solutionsHeading}</span>
-      </p>
-
+      }
+    >
       <ul className="grid gap-5 md:grid-cols-2 md:gap-6">
         {whyChooseUs.pairs.map((pair) => (
           <li
@@ -30,7 +32,8 @@ export default function WhyChooseUs() {
             className="flex flex-col rounded-sm border border-linen/15 bg-bark/60 p-6 backdrop-blur-sm sm:p-8"
           >
             <p className="font-serif text-lg italic leading-relaxed text-sand md:text-xl">
-              <span className="sr-only">{whyChooseUs.problemsHeading} </span>“{pair.problem}”
+              <span className="sr-only">{whyChooseUs.problemsHeading} </span>
+              {pair.problem}
             </p>
             <span className="my-5 block h-px w-12 bg-ochre" aria-hidden="true" />
             <p className="text-lg leading-relaxed text-linen">

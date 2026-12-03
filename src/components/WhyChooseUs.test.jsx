@@ -21,10 +21,19 @@ describe('WhyChooseUs', () => {
     expect(within(firstCard).getByText(`${whyChooseUs.solutionsHeading}:`)).toHaveClass('sr-only')
   })
 
-  it('shows the before/after lead-in under the heading', () => {
+  it('shows both halves of the before/after lead-in under the heading, outside the cards', () => {
     render(<WhyChooseUs />)
     expect(screen.getByRole('heading', { level: 2, name: whyChooseUs.heading })).toBeInTheDocument()
-    const leadIns = screen.getAllByText(whyChooseUs.problemsHeading)
-    expect(leadIns.some((el) => !el.classList.contains('sr-only'))).toBe(true)
+
+    const list = screen.getByRole('list')
+    const visibleOutsideCards = (text) =>
+      screen.getAllByText(text).filter((el) => !el.classList.contains('sr-only') && !list.contains(el))
+    expect(visibleOutsideCards(whyChooseUs.problemsHeading)).toHaveLength(1)
+    expect(visibleOutsideCards(whyChooseUs.solutionsHeading)).toHaveLength(1)
+  })
+
+  it('shows the copy word for word, without added quote marks', () => {
+    render(<WhyChooseUs />)
+    expect(screen.getAllByRole('listitem')[0]).not.toHaveTextContent('“')
   })
 })
