@@ -1,6 +1,6 @@
 # Intent: Why Choose Us redesign with a background photo
 
-Status: draft (the owner chose the photo and the layout from previews; waiting for the owner to mark it approved)
+Status: approved
 
 ## Problem
 The Why Choose Us section is plain rows of text on a flat background. The owner doesn't enjoy the design and
