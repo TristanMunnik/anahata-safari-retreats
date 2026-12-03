@@ -13,8 +13,8 @@ export const site = {
   // Script logo in the nav, with transparent backgrounds: light (white) over the hero photo, dark on the cream nav.
   // It *is* the business name there, so its alt text is the name.
   scriptLogos: {
-    light: { name: 'logo-script-light', widths: [450], width: 450, height: 210, alt: 'Anahata Safari Retreats' },
-    dark: { name: 'logo-script-dark', widths: [450], width: 450, height: 210, alt: 'Anahata Safari Retreats' },
+    light: { name: 'logo-script-light', widths: [450, 900], width: 900, height: 420, alt: 'Anahata Safari Retreats' },
+    dark: { name: 'logo-script-dark', widths: [450, 900], width: 900, height: 420, alt: 'Anahata Safari Retreats' },
   },
   calendlyUrl: 'https://calendly.com/info-46333',
   ctaLabel: 'Book a free discovery call',

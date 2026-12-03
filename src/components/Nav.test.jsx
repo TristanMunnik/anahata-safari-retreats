@@ -41,7 +41,7 @@ describe('Nav', () => {
     const logoLink = screen.getByRole('link', { name: 'Anahata Safari Retreats' })
     expect(logoLink).toHaveAttribute('href', '#top')
     // The white logo carries the name. The dark one is a decorative duplicate for the solid state.
-    expect(within(logoLink).getByRole('img')).toHaveAttribute('src', '/images/logo-script-light-450.webp')
+    expect(within(logoLink).getByRole('img')).toHaveAttribute('src', '/images/logo-script-light-900.webp')
   })
 
   it('starts transparent and turns solid gradually, finishing as the headline reaches the nav', () => {

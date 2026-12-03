@@ -45,45 +45,48 @@ const photos = [
 const logo = { source: 'ASR Logo.jpg', name: 'logo', widths: [96, 192] }
 
 // The script logo is saved in white (for over photos) and in dark bark (for the cream nav), each with a
-// transparent background, at a fixed width with the source's own proportions.
-// - The current source is a screenshot: black ink on a solid beige box. How dark each pixel is becomes its
-//   opacity, so the ink stays and the beige disappears.
+// transparent background, at each width with the source's own proportions.
+// - The source is the owner's high-resolution PNG (1836×857): black ink on a solid beige background. How dark
+//   each pixel is becomes its opacity, so the ink stays and the beige disappears.
 // - If it's replaced with a logo that already has a transparent background (PNG or SVG), that transparency
 //   is used directly.
 // If the source's proportions change, update the logo's height in content.js (a test checks it).
 const scriptLogo = {
-  source: 'screenshot-2026-12-03-154154LOGO.png',
-  width: 450,
+  source: 'Anahata Safari Retreats Logo.png',
+  widths: [450, 900],
   colors: { light: { r: 251, g: 248, b: 243 }, dark: { r: 46, g: 38, b: 32 } },
 }
 
 async function saveTransparentLogos() {
-  const { source, width, colors } = scriptLogo
+  const { source, widths, colors } = scriptLogo
   const input = path.join(SOURCE_DIR, source)
   const { width: sourceWidth, height: sourceHeight, hasAlpha } = await sharp(input).metadata()
-  const height = Math.round((width / sourceWidth) * sourceHeight)
-  const resized = sharp(input).resize(width, height, { kernel: 'lanczos3' })
 
-  const opacity = hasAlpha
-    ? // Already transparent: keep its own alpha channel.
-      await resized.extractChannel('alpha').raw().toBuffer()
-    : // Ink on a light box: greyscale, invert (ink becomes bright), then stretch so the background (about 15
-      // after inverting) maps to fully transparent and full ink to fully opaque.
-      await resized
-        .removeAlpha()
-        .greyscale()
-        .negate()
-        .linear(255 / 225, (-15 * 255) / 225)
-        .raw()
-        .toBuffer()
+  for (const width of widths) {
+    const height = Math.round((width / sourceWidth) * sourceHeight)
+    const resized = sharp(input).resize(width, height, { kernel: 'lanczos3' })
 
-  for (const [variant, background] of Object.entries(colors)) {
-    const output = path.join(OUTPUT_DIR, `logo-script-${variant}-${width}.webp`)
-    await sharp({ create: { width, height, channels: 3, background } })
-      .joinChannel(opacity, { raw: { width, height, channels: 1 } })
-      .webp({ quality: 92, alphaQuality: 100 })
-      .toFile(output)
-    console.log(`${output}  ${width}x${height} transparent`)
+    const opacity = hasAlpha
+      ? // Already transparent: keep its own alpha channel.
+        await resized.extractChannel('alpha').raw().toBuffer()
+      : // Ink on a light background: greyscale, invert (ink becomes bright), then stretch so the background
+        // (about 15 after inverting) maps to fully transparent and full ink to fully opaque.
+        await resized
+          .removeAlpha()
+          .greyscale()
+          .negate()
+          .linear(255 / 225, (-15 * 255) / 225)
+          .raw()
+          .toBuffer()
+
+    for (const [variant, background] of Object.entries(colors)) {
+      const output = path.join(OUTPUT_DIR, `logo-script-${variant}-${width}.webp`)
+      await sharp({ create: { width, height, channels: 3, background } })
+        .joinChannel(opacity, { raw: { width, height, channels: 1 } })
+        .webp({ quality: 92, alphaQuality: 100 })
+        .toFile(output)
+      console.log(`${output}  ${width}x${height} transparent`)
+    }
   }
 }
 

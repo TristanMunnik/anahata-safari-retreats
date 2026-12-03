@@ -18,7 +18,7 @@ Which original is used where is set in `scripts/optimize-images.js`.
 | Rwanda | `AdobeStock_231659491.jpeg` |
 | About (cropped to portrait) | `AdobeStock_246737749.jpeg` |
 | Round logo (footer) and favicons | `ASR Logo.jpg` |
-| Script logo (nav, white and dark transparent versions) | `screenshot-2026-12-03-154154LOGO.png`: a 225×105 screenshot from the old site. Replace it with the original logo file for sharper results (a transparent PNG or SVG can skip the background-removal step). |
+| Script logo (nav, white and dark transparent versions) | `Anahata Safari Retreats Logo.png`: the owner's high-resolution logo (1836×857). Its beige background is removed by `npm run images`. |
 | Contact background | `AdobeStock_319184773.jpeg` (elephant panorama) |
 | How It Works background | `AdobeStock_193813506.jpeg` (yoga above misty hills) |
 | Why Choose Us background | `unsplash-lodge-dusk-rafael-peier.jpg`: free under the [Unsplash License](https://unsplash.com/license), from [this photo page](https://unsplash.com/photos/Gq9DqlF2H7I) |
