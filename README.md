@@ -124,6 +124,8 @@ docs/intent/               # the feature's intent and design doc
   by Catherine Merlin on Unsplash ([Unsplash License](https://unsplash.com/license)).
 - Testimonials background: [Acacia trees on golden savanna](https://unsplash.com/photos/acacia-trees-on-golden-savanna-92MgFhlWD-8)
   by David Clode on Unsplash ([Unsplash License](https://unsplash.com/license)).
+- Why Choose Us background: [Illuminated safari lodge with a pool at dusk](https://unsplash.com/photos/Gq9DqlF2H7I)
+  by Rafael Peier on Unsplash ([Unsplash License](https://unsplash.com/license)).
 - Hero slides 2–4, the How It Works and Contact backgrounds, and the destination and About photos: licensed stock
   images supplied by the business, not included in this repo.
 
