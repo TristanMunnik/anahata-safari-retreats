@@ -5,8 +5,9 @@ import CtaButton from './ui/CtaButton.jsx'
 import InstagramIcon from './ui/InstagramIcon.jsx'
 import Section from './ui/Section.jsx'
 
-// Light text and ochre icons, because this column sits on the darkened background photo.
-const linkClasses = 'flex min-h-11 items-center gap-3 text-linen underline-offset-4 hover:text-ochre hover:underline'
+// Light text and icons, because this column sits on the darkened background photo. (Ochre would fall below
+// contrast where a bright part of the photo shows through.) Hover is an underline, not a color change.
+const linkClasses = 'flex min-h-11 items-center gap-3 text-linen underline-offset-4 hover:underline'
 
 export default function Contact() {
   return (
@@ -23,19 +24,19 @@ export default function Contact() {
           <ul className="mt-8 space-y-2">
             <li>
               <a href={`mailto:${contact.email}`} className={`${linkClasses} break-all`}>
-                <Mail className="size-5 shrink-0 text-ochre" aria-hidden="true" />
+                <Mail className="size-5 shrink-0 text-sand" aria-hidden="true" />
                 {contact.email}
               </a>
             </li>
             <li>
               <a href={contact.phone.href} className={linkClasses}>
-                <Phone className="size-5 shrink-0 text-ochre" aria-hidden="true" />
+                <Phone className="size-5 shrink-0 text-sand" aria-hidden="true" />
                 {contact.phone.display}
               </a>
             </li>
             <li>
               <a href={contact.instagram.url} target="_blank" rel="noopener noreferrer" className={linkClasses}>
-                <InstagramIcon className="size-5 shrink-0 text-ochre" />
+                <InstagramIcon className="size-5 shrink-0 text-sand" />
                 <span>
                   <span className="sr-only">Instagram: </span>
                   {contact.instagram.handle}
