@@ -10,7 +10,7 @@ const SWIPE_THRESHOLD = 50
 export function useSlides(count) {
   const [current, setCurrent] = useState(0)
   const [visited, setVisited] = useState(() => new Set([0]))
-  const touchStartX = useRef(null)
+  const touchStart = useRef(null)
 
   const show = (index) => {
     setCurrent(index)
@@ -23,14 +23,22 @@ export function useSlides(count) {
 
   const swipeHandlers = {
     onTouchStart: (event) => {
-      touchStartX.current = event.touches[0].clientX
+      // Ignore pinch-zoom and other multi-finger gestures.
+      if (event.touches.length !== 1) {
+        touchStart.current = null
+        return
+      }
+      touchStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY }
     },
     onTouchEnd: (event) => {
-      if (touchStartX.current === null) return
-      const distance = event.changedTouches[0].clientX - touchStartX.current
-      touchStartX.current = null
-      if (distance <= -SWIPE_THRESHOLD) next()
-      else if (distance >= SWIPE_THRESHOLD) previous()
+      if (touchStart.current === null) return
+      const dx = event.changedTouches[0].clientX - touchStart.current.x
+      const dy = event.changedTouches[0].clientY - touchStart.current.y
+      touchStart.current = null
+      // Only a mostly-sideways movement is a swipe. A scroll that drifts sideways is not.
+      if (Math.abs(dx) < SWIPE_THRESHOLD || Math.abs(dx) <= Math.abs(dy)) return
+      if (dx < 0) next()
+      else previous()
     },
   }
 
