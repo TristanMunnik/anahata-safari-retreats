@@ -58,7 +58,9 @@ Run test, lint and build before calling anything done.
   - Render photos with `ResponsiveImage`, passing a `sizes` value that matches the layout. Only the first hero slide gets `priority`.
   - Image entries in `content.js` are `{ name, widths, width, height, alt }`. Alt text describes what's visible.
     Don't name places you can't verify from the photo.
-  - Logos: the nav's script logo (`site.scriptLogo`) *is* the business name, so its alt text is "Anahata Safari Retreats".
+  - Logos: the nav's script logo (`site.scriptLogos.light`, white, over the hero) *is* the business name, so its alt
+    text is "Anahata Safari Retreats". Its dark twin (`site.scriptLogos.dark`, on the cream nav) is rendered with
+    `alt=''` so the name is read once.
     The round footer logo (`site.logo`) sits next to the name, so it's decorative (`alt: ''`).
   - What's committed: logos (`logo-*`), favicons and free-licensed photos (`hero-*`, `free-*`). Licensed stock
     photos (`slide-*`, `band-*`, `bg-*`, destinations, About) are git-ignored. Name new images so `.gitignore`

@@ -43,8 +43,9 @@ Status: approved
 - **Phone menu:** opening it forces the solid state, so the menu is always readable.
 - **Readable over bright slides:** the hero gets a soft dark gradient across its top edge.
 - **CSS variables:** `--header-height` becomes the full fixed nav height (80px on phones, 168px on desktop).
-  `--sticky-height` is the same value, since nothing scrolls away now. The hero fills the full screen (`100svh`)
-  and pads its content down by `--header-height`.
+  `--sticky-height` was removed, since nothing scrolls away now, so one variable covers both. The hero fills the full
+  screen (`100svh`) and pads its content down by `--header-height`. `scroll-padding-top` on `html` uses it too, so
+  anchor jumps and keyboard focus never land under the header.
 
 ### Full-width photo sections
 | Where | Photo | Treatment |
