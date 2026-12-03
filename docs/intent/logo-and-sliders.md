@@ -75,3 +75,13 @@ Status: approved
 ## Decisions
 1. Hero photos: the 4 proposed (Unsplash acacia, balloons, acacia sunset, woman on rocks). Approved.
 2. No autoplay.
+
+## Follow-up changes (requested after the first build)
+- **Nav:** on desktop, the logo sits on its own centered row (which scrolls away) above a sticky row of larger links
+  (`text-base`). The nav CTA button is removed. The phone menu keeps its CTA.
+- **Hero:** it fills the screen below the header (`100svh - --header-height`), so it reaches the bottom of the window at the top of the page.
+- **Scrollbars:** hidden on the page and in the destination dialogs (`no-scrollbar` utility). Scrolling still works by wheel, touch and keyboard.
+- **Verified in Edge at 375, 1024 and 1280px:** the hero bottom equals the viewport height, scrollbar width is 0,
+  anchor jumps land below the sticky bar, and the logo link returns to scroll position 0.
+- **Known follow-up:** a small, intermittent layout shift (CLS ≤ 0.03) when the Google-hosted heading font loads late.
+  Self-hosting the fonts would remove it.

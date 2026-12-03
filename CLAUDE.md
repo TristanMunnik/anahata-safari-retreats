@@ -21,6 +21,14 @@ Run test, lint and build before calling anything done.
   Components skip `null` fields.
 - **One component per page section** in `src/components/`. Shared pieces live in `src/components/ui/`.
 - **One call to action:** "Book a free discovery call" via `CtaButton` (Calendly). Don't add competing CTAs.
+  The desktop nav has no CTA. The phone menu keeps one.
+- **Header and hero layout:**
+  - Phones: one sticky bar (logo and menu button).
+  - Desktop: a centered logo row that scrolls away, then a sticky links row.
+  - The heights live in `--header-height` and `--sticky-height` in `index.css`. Update them whenever a nav row's
+    height changes. The hero uses `--header-height` to fill the rest of the screen, and anchor jumps use `--sticky-height`.
+- **Scrollbars are hidden** (the owner's choice) with the `no-scrollbar` utility on `html` and the destination dialog.
+  Scrolling must still work by wheel, touch and keyboard.
 - **Pop-ups:** only destination details open in a dialog (`DestinationDialog`, a native `<dialog>` opened with
   `showModal()`, which returns focus to its "Explore" button when it closes). Each destination's photo, name and
   description stay visible on the page. No other pop-ups or modals.
