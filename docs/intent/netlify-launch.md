@@ -1,6 +1,6 @@
 # Intent: Ready to launch on Netlify
 
-Status: draft
+Status: approved
 
 ## Problem
 The concept is ready to show, but:
