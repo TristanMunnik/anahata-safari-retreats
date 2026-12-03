@@ -5,7 +5,8 @@ import ResponsiveImage from './ui/ResponsiveImage.jsx'
 // photo carries its own descriptive alt text.
 export default function PhotoBand() {
   return (
-    <div className="h-[45svh] min-h-64">
+    // bg-olive is a fallback for a fresh clone, where this stock photo isn't available.
+    <div className="h-[45svh] min-h-64 bg-olive">
       <ResponsiveImage image={photoBand.image} sizes="100vw" className="size-full object-cover" />
     </div>
   )

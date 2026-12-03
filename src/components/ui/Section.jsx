@@ -23,6 +23,8 @@ const overlayClasses = {
 
 // `introLayout`: 'beside' puts a long intro next to the heading on wide screens, and 'below' suits a short line.
 // `background` (optional): a decorative full-width photo behind the section, darkened by `overlay`. Use with tone="dark".
+// The section also gets a dark background color, so the light text stays readable if the photo is missing
+// (stock photos aren't in the repo, so a fresh clone has none).
 export default function Section({
   id,
   heading,
@@ -43,7 +45,7 @@ export default function Section({
     <section
       id={id}
       aria-labelledby={headingId}
-      className={`px-4 sm:px-6 ${spacingClasses[spacing]} ${background ? 'relative isolate overflow-hidden' : ''} ${className}`}
+      className={`px-4 sm:px-6 ${spacingClasses[spacing]} ${background ? 'relative isolate overflow-hidden bg-bark' : ''} ${className}`}
     >
       {background && (
         <>
