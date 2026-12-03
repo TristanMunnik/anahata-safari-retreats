@@ -49,7 +49,7 @@ Requires Node 20 or newer.
 
 ```bash
 npm install
-cp .env.example .env   # then set VITE_SITE_URL (only needed for link previews in production builds)
+cp .env.example .env   # then set VITE_SITE_URL (needed for link previews in production builds)
 npm run dev            # http://localhost:5173
 ```
 

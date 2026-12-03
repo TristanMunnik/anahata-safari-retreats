@@ -38,6 +38,8 @@ export default function EnquiryForm() {
     setValues((current) => ({ ...current, [name]: value }))
     // Clear a field's error as soon as the user starts fixing it.
     if (errors[name]) setErrors((current) => ({ ...current, [name]: undefined }))
+    // A new edit makes the last "sent" or "couldn't be sent" message out of date.
+    if (status === 'sent' || status === 'error') setStatus('idle')
   }
 
   const handleSubmit = async (event) => {

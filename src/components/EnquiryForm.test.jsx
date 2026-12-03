@@ -78,6 +78,10 @@ describe('EnquiryForm', () => {
     const sent = Object.fromEntries(new URLSearchParams(fetchMock.mock.calls[0][1].body))
     expect(sent).toMatchObject({ 'form-name': 'enquiry', name: 'Jane Doe', subject: 'Kenya retreat' })
     expect(screen.getByLabelText(/message/i)).toHaveValue('')
+
+    // Starting a new enquiry clears the old "sent" message, so it can't be mistaken for the new one.
+    await user.type(screen.getByLabelText(/name/i), 'J')
+    expect(screen.getByRole('status')).toBeEmptyDOMElement()
   })
 
   it('keeps the typed enquiry and offers the email address if sending fails', async () => {
