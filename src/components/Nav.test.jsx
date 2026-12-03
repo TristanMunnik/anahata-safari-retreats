@@ -5,10 +5,11 @@ import Nav from './Nav.jsx'
 const getMenuButton = () => screen.getByRole('button', { name: /menu/i })
 // Hidden elements are left out of role queries, so this returns null while the menu is closed.
 const queryMobileMenu = () => screen.queryByRole('navigation', { name: 'Mobile' })
-const navState = () => document.getElementById('site-header').dataset.state
+const solidity = () => Number(document.getElementById('site-header').dataset.solidity)
 
-// jsdom has no layout, so a stand-in hero reports where its bottom edge is on screen. It's removed after every
-// test (even a failing one), so it can't leak into the next test.
+// jsdom has no layout, so a stand-in 800px hero reports how far it has scrolled up the screen. (jsdom also has no
+// CSS variables, so the header height reads as 0 and the fade runs over the hero's full 800px.) It's removed
+// after every test (even a failing one), so it can't leak into the next test.
 afterEach(() => {
   document.getElementById('top')?.remove()
 })
@@ -16,18 +17,19 @@ afterEach(() => {
 function renderWithHero() {
   const hero = document.createElement('section')
   hero.id = 'top'
-  let heroBottom = 800
-  hero.getBoundingClientRect = () => ({ bottom: heroBottom })
+  let heroTop = 0
+  hero.getBoundingClientRect = () => ({ top: heroTop, bottom: heroTop + 800 })
+  Object.defineProperty(hero, 'offsetHeight', { value: 800 })
   document.body.append(hero)
 
   const result = render(<Nav />)
-  const scrollHeroTo = (bottom) => {
-    heroBottom = bottom
+  const scrollBy = (pixels) => {
+    heroTop = -pixels
     act(() => {
       fireEvent.scroll(window)
     })
   }
-  return { ...result, scrollHeroTo }
+  return { ...result, scrollBy }
 }
 
 describe('Nav', () => {
@@ -39,15 +41,21 @@ describe('Nav', () => {
     expect(within(logoLink).getByRole('img')).toHaveAttribute('src', '/images/logo-script-light-450.webp')
   })
 
-  it('is transparent over the hero and turns solid once the hero scrolls behind it', () => {
-    const { scrollHeroTo } = renderWithHero()
-    expect(navState()).toBe('transparent')
+  it('starts transparent and turns solid gradually as the visitor scrolls through the hero', () => {
+    const { scrollBy } = renderWithHero()
+    expect(solidity()).toBe(0)
 
-    scrollHeroTo(-20) // the hero's bottom edge has passed under the nav
-    expect(navState()).toBe('solid')
+    scrollBy(40) // the moment scrolling starts, it begins to fill in
+    expect(solidity()).toBe(0.05)
 
-    scrollHeroTo(600) // scrolled back up
-    expect(navState()).toBe('transparent')
+    scrollBy(400) // halfway through the hero
+    expect(solidity()).toBe(0.5)
+
+    scrollBy(900) // the hero has scrolled behind the nav
+    expect(solidity()).toBe(1)
+
+    scrollBy(0) // back at the top
+    expect(solidity()).toBe(0)
   })
 
   it('is solid whenever the phone menu is open, so the menu is readable', async () => {
@@ -55,10 +63,10 @@ describe('Nav', () => {
     renderWithHero()
 
     await user.click(getMenuButton())
-    expect(navState()).toBe('solid')
+    expect(solidity()).toBe(1)
 
     await user.click(getMenuButton())
-    expect(navState()).toBe('transparent')
+    expect(solidity()).toBe(0)
   })
 
   it('opens and closes the mobile menu with the menu button', async () => {

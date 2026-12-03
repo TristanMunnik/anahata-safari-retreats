@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Menu, X } from 'lucide-react'
 import { navLinks, site } from '../data/content.js'
+import { DARK_TEXT_FROM, navSolidity } from '../utils/navProgress.js'
 import CtaButton from './ui/CtaButton.jsx'
 import ResponsiveImage from './ui/ResponsiveImage.jsx'
 
-// Is the hero photo still behind the (fixed) nav? Read straight from the page, and re-read on scroll and
+// How far the visitor has scrolled through the hero, read straight from the page and re-read on scroll and
 // resize. useSyncExternalStore is React's built-in way to subscribe to something outside React, like this.
 function subscribeToScroll(onChange) {
   window.addEventListener('scroll', onChange, { passive: true })
@@ -22,23 +23,27 @@ function headerHeightPx() {
   const height = parseFloat(getComputedStyle(root).getPropertyValue('--header-height'))
   return Number.isNaN(height) ? 0 : height * rem
 }
-function isOverHero() {
+function readSolidity() {
   const hero = document.getElementById('top')
-  if (!hero) return true
-  return hero.getBoundingClientRect().bottom > headerHeightPx()
+  if (!hero) return 1
+  const scrolled = -hero.getBoundingClientRect().top
+  return navSolidity(scrolled, hero.offsetHeight - headerHeightPx())
 }
 
 // Layout (the same size at all times, fixed to the top so it can sit over the hero photo):
 // - Phones: one 5rem bar with the logo and a menu button.
 // - Desktop (lg+): a 7rem centered logo row plus a 3.5rem links row.
 // These heights must match --header-height in index.css.
-// Over the hero it's transparent with a white logo and links. Once the hero has scrolled behind it, or while
-// the phone menu is open, it's solid cream with the dark logo.
+// At the very top it's transparent with a white logo and links. As the visitor scrolls through the hero, the
+// cream background fades in and the logos cross-fade, reaching fully solid when the hero has scrolled behind
+// the nav. The links switch to dark halfway, once the background is light enough for dark text. The open phone
+// menu is always fully solid.
 export default function Nav() {
   const [isOpen, setIsOpen] = useState(false)
   const menuButtonRef = useRef(null)
-  const overHero = useSyncExternalStore(subscribeToScroll, isOverHero, () => true)
-  const solid = isOpen || !overHero
+  const scrollSolidity = useSyncExternalStore(subscribeToScroll, readSolidity, () => 0)
+  const solidity = isOpen ? 1 : scrollSolidity
+  const darkText = solidity >= DARK_TEXT_FROM
 
   useEffect(() => {
     if (!isOpen) return
@@ -64,13 +69,20 @@ export default function Nav() {
   }, [isOpen])
 
   const closeMenu = () => setIsOpen(false)
-  const linkColor = solid ? 'text-stone hover:text-clay' : 'text-linen hover:text-sand'
+  const linkColor = darkText ? 'text-stone hover:text-clay' : 'text-linen hover:text-sand'
+  const percent = `${solidity * 100}%`
 
   return (
+    // The background and border follow the scroll directly (no transition), so the fade tracks the visitor's
+    // scrolling. color-mix blends the cream theme color with transparent by the solidity percentage.
     <header
       id="site-header"
-      data-state={solid ? 'solid' : 'transparent'}
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${solid ? 'border-bark/10 bg-cream' : 'border-transparent bg-transparent'}`}
+      data-solidity={solidity}
+      className="fixed inset-x-0 top-0 z-50 border-b"
+      style={{
+        backgroundColor: `color-mix(in srgb, var(--color-cream) ${percent}, transparent)`,
+        borderColor: `color-mix(in srgb, var(--color-bark) ${solidity * 10}%, transparent)`,
+      }}
     >
       <a
         href="#main"
@@ -86,19 +98,21 @@ export default function Nav() {
           <ResponsiveImage
             image={site.scriptLogos.light}
             sizes="(min-width: 1024px) 206px, 137px"
-            className={`h-16 w-auto transition-opacity duration-300 lg:h-24 ${solid ? 'opacity-0' : 'opacity-100'}`}
+            className="h-16 w-auto lg:h-24"
+            style={{ opacity: 1 - solidity }}
           />
           <ResponsiveImage
             image={{ ...site.scriptLogos.dark, alt: '' }}
             sizes="(min-width: 1024px) 206px, 137px"
-            className={`absolute inset-0 h-16 w-auto transition-opacity duration-300 lg:h-24 ${solid ? 'opacity-100' : 'opacity-0'}`}
+            className="absolute inset-0 h-16 w-auto lg:h-24"
+            style={{ opacity: solidity }}
           />
         </a>
 
         <button
           ref={menuButtonRef}
           type="button"
-          className={`inline-flex size-11 items-center justify-center rounded-full transition-colors lg:hidden ${solid ? 'text-bark hover:bg-linen' : 'text-linen hover:bg-linen/15'}`}
+          className={`inline-flex size-11 items-center justify-center rounded-full transition-colors lg:hidden ${darkText ? 'text-bark hover:bg-linen' : 'text-linen hover:bg-linen/15'}`}
           aria-expanded={isOpen}
           aria-controls="mobile-menu"
           onClick={() => setIsOpen((open) => !open)}
