@@ -17,7 +17,7 @@ export default function Hero() {
     <section
       id="top"
       aria-labelledby="hero-heading"
-      className="relative isolate flex min-h-[85svh] items-end overflow-hidden px-4 pb-32 pt-32 sm:px-6 md:items-center md:pb-24"
+      className="relative isolate flex min-h-[calc(100svh-var(--header-height))] items-end overflow-hidden px-4 pb-32 pt-16 sm:px-6 md:items-center md:pb-24"
       {...swipeHandlers}
     >
       {/* The carousel region covers the hero but ignores the pointer, so the headline and CTA stay clickable.
