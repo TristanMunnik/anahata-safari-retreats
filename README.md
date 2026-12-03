@@ -1,0 +1,95 @@
+# Anahata Safari Retreats: concept redesign
+
+A rebuild of [anahatasafariretreats.com](https://anahatasafariretreats.com/) in React, Vite and Tailwind CSS. Anahata
+plans all-inclusive safari retreats in Tanzania, Kenya, Uganda and Rwanda for yoga teachers and wellness professionals.
+
+The live site runs on WordPress. This concept keeps the business's real content but fixes the structure, accessibility
+and calls to action, in a codebase that's easy to keep improving.
+
+![Desktop hero](docs/screenshots/desktop-hero.png)
+
+| Mobile | Mobile menu |
+|---|---|
+| <img src="docs/screenshots/mobile-hero.png" alt="Mobile view of the hero section" width="300"> | <img src="docs/screenshots/mobile-menu.png" alt="Mobile navigation menu open" width="300"> |
+
+## What changed from the live site
+
+| Problem on the live site | Fix in this redesign |
+|---|---|
+| "Why Choose Us" is five images of text with no alt text, so screen readers and search engines can't read it | Real text: six problem → solution pairs with icons ([screenshot](docs/screenshots/desktop-why-choose-us.png)) |
+| Destination facts, full package features and full testimonials are hidden in pop-ups | Everything is visible on the page with no modals |
+| Five competing CTAs ("How it works?", "Tell me more", "Let's Go", "Enquire Now", "Take the next step") | One CTA everywhere: **Book a free discovery call** (Calendly) |
+| No enquiry form, only a newsletter sign-up | Enquiry form (name, email, group size, preferred destination, message) with accessible validation |
+| The Kenya, Uganda and Rwanda photos all have the alt text "Tanzania" | Accurate alt text for every image |
+| The hero copy appears three times, and the How It Works intro repeats copy from other sections | Repeated copy removed |
+
+**Results:** Lighthouse scores 100 for accessibility and 100 for best practices. The page has no horizontal scroll from 320px up.
+
+## Tech stack
+
+- **React 19 and Vite**: fast dev server and a simple static build.
+- **Tailwind CSS v4**: the brand colors and fonts are defined once as theme tokens in `src/index.css`.
+- **lucide-react**: icons.
+- **Vitest and React Testing Library**: tests query the page by role and label, the way users and screen readers find things.
+
+## Getting started
+
+Requires Node 20 or newer.
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+```
+
+| Script | What it does |
+|---|---|
+| `npm run dev` | Start the dev server |
+| `npm test` | Run all tests once (`npm run test:watch` to watch) |
+| `npm run lint` | Lint with ESLint |
+| `npm run build` | Production build into `dist/` |
+| `npm run preview` | Serve the production build locally |
+
+## Project structure
+
+```
+src/
+├── data/content.js        # all site text and image paths: one source of truth
+├── components/            # one component per page section
+│   ├── Nav.jsx  Hero.jsx  Destinations.jsx  WhyChooseUs.jsx  Packages.jsx
+│   ├── HowItWorks.jsx  Testimonials.jsx  About.jsx  Contact.jsx  Footer.jsx
+│   ├── EnquiryForm.jsx
+│   └── ui/                # shared pieces: CtaButton, Section, InstagramIcon
+├── utils/validateEnquiry.js   # pure validation logic, unit tested
+└── index.css              # Tailwind theme tokens (colors, fonts)
+public/images/             # placeholder images, ready to swap for real photos
+docs/intent/               # the feature's intent and design doc
+```
+
+## Editing content and images
+
+- **Text:** edit `src/data/content.js`. Components never hard-code copy.
+- **Photos:** the images in `public/images/` are labelled placeholders. To use a real photo:
+  1. Add it to `public/images/` (for example `destination-kenya.jpg`).
+  2. Update its `src` in `content.js`.
+  3. Rewrite its `alt` text to describe the real photo (remove the "Placeholder for a photo of" prefix).
+
+## Key decisions
+
+- **Content as data.** Keeping all copy in one file lets the owner review the wording in one place, and lets tests check
+  it (for example: 4 destinations, 5 steps, no visible "TODO").
+- **Validation as a pure function.** `validateEnquiry` has no React in it, so it's easy to unit-test and can be reused
+  when the form gets a backend.
+- **The form is honest.** It isn't connected to a service yet, so the success message says so rather than pretending
+  the enquiry was sent.
+- **No prices.** The business discusses pricing on the discovery call, so packages list features only.
+
+## Roadmap
+
+- Connect the enquiry form (e.g. Formspree or Netlify Forms)
+- Swap in the real photos and logo
+- Deploy a live demo and add CI (test, lint and build on each PR)
+- Self-host fonts to improve performance
+
+## How this was built
+
+_TODO: write this section in your own words: the workflow, what you learned and what you'd do next._

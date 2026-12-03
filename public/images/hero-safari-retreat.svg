@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c49a4a"/><stop offset="1" stop-color="#9c5b3b"/></linearGradient></defs>
+  <rect width="1600" height="1000" fill="url(#g)"/>
+  <circle cx="1152" cy="320" r="90" fill="#fbf8f3" opacity="0.35"/>
+  <path d="M0 780 Q 400 680 800 760 T 1600 720 V 1000 H 0 Z" fill="#2e2620" opacity="0.25"/>
+  <text x="50%" y="46%" text-anchor="middle" font-family="Georgia, serif" font-size="89" fill="#fbf8f3">Hero photo</text>
+  <text x="50%" y="55%" text-anchor="middle" font-family="Arial, sans-serif" font-size="33" fill="#fbf8f3">Placeholder: Savanna landscape at golden hour (1600×1000)</text>
+</svg>

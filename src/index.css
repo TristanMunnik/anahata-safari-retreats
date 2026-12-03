@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+
+/* Design tokens: every color and font used on the site is defined here. */
+@theme {
+  --color-sand: #f7f1e8;
+  --color-linen: #fbf8f3;
+  --color-clay: #9c5b3b;
+  --color-clay-dark: #7e4529;
+  --color-ochre: #c49a4a;
+  --color-olive: #5e6b4e;
+  --color-bark: #2e2620;
+  --color-stone: #5b5048;
+
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    @apply bg-sand font-sans text-bark antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-serif;
+  }
+
+  /* Keeps section headings visible below the sticky header after an anchor jump. */
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-clay;
+  }
+}

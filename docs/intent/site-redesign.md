@@ -135,6 +135,15 @@ Text and button contrast must meet WCAG AA, which we'll check during the build.
    and 6 why-choose-us pairs.
 6. A manual check at 375px and 1280px, plus a Lighthouse accessibility score of 95 or higher.
 
+### Content edits for the owner to confirm
+These are the only changes made to the live site's wording:
+- Removed a duplicate "Mount Kilimanjaro." line from the Kenya highlights (it seemed copied from Tanzania).
+- Fixed a typo in the contact intro: "execute and unforgettable retreat" became "execute an unforgettable retreat".
+- Dropped the How It Works intro, because every sentence in it repeats Hero or Why Choose Us copy.
+- Dropped "Designed by Digital Precedence" from the footer, since it credits the old site's designer.
+- Removed stray spaces and quote marks.
+- Kept "Covid entry requirement information" as a package feature. It may be outdated, so the owner should decide.
+
 ### Build order (each step is a commit that leaves the app working)
 1. Scaffold (Vite, Tailwind and Vitest) plus project CLAUDE.md and .gitignore.
 2. `content.js` and its integrity tests.
