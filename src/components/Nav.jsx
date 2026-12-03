@@ -34,7 +34,8 @@ export default function Nav() {
   const closeMenu = () => setIsOpen(false)
 
   return (
-    <header className="sticky top-0 z-50 border-b border-bark/10 bg-sand/95 backdrop-blur">
+    // Solid cream (no transparency) so it exactly matches the script logo's own background.
+    <header className="sticky top-0 z-50 border-b border-bark/10 bg-cream">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-linen focus:px-4 focus:py-2"
@@ -42,14 +43,10 @@ export default function Nav() {
         Skip to content
       </a>
 
-      <nav aria-label="Main" className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:h-20">
-        <a
-          href="#top"
-          className="flex items-center gap-3 whitespace-nowrap font-serif text-xl font-semibold text-bark sm:text-2xl lg:text-xl"
-          onClick={closeMenu}
-        >
-          <ResponsiveImage image={site.logo} sizes="48px" className="size-10 shrink-0 rounded-full" />
-          {site.name}
+      <nav aria-label="Main" className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:h-24">
+        {/* The logo image is the link's only content, so its alt text ("Anahata Safari Retreats") names the link. */}
+        <a href="#top" className="shrink-0" onClick={closeMenu}>
+          <ResponsiveImage image={site.scriptLogo} sizes="140px" className="h-14 w-auto lg:h-16" />
         </a>
 
         <ul className="hidden items-center gap-4 lg:flex">
@@ -84,7 +81,7 @@ export default function Nav() {
         id="mobile-menu"
         aria-label="Mobile"
         hidden={!isOpen}
-        className="border-t border-bark/10 bg-sand px-4 pb-6 lg:hidden"
+        className="border-t border-bark/10 bg-cream px-4 pb-6 lg:hidden"
       >
         <ul className="flex flex-col py-2">
           {navLinks.map((link) => (

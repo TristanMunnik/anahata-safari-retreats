@@ -7,6 +7,13 @@ const getMenuButton = () => screen.getByRole('button', { name: /menu/i })
 const queryMobileMenu = () => screen.queryByRole('navigation', { name: 'Mobile' })
 
 describe('Nav', () => {
+  it('shows the script logo as a link to the top, named after the business', () => {
+    render(<Nav />)
+    const logoLink = screen.getByRole('link', { name: 'Anahata Safari Retreats' })
+    expect(logoLink).toHaveAttribute('href', '#top')
+    expect(within(logoLink).getByRole('img')).toHaveAttribute('src', '/images/logo-script-225.webp')
+  })
+
   it('opens and closes the mobile menu with the menu button', async () => {
     const user = userEvent.setup()
     render(<Nav />)
