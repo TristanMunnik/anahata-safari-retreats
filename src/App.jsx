@@ -6,6 +6,7 @@ import Hero from './components/Hero.jsx'
 import HowItWorks from './components/HowItWorks.jsx'
 import Nav from './components/Nav.jsx'
 import Packages from './components/Packages.jsx'
+import PhotoBand from './components/PhotoBand.jsx'
 import Testimonials from './components/Testimonials.jsx'
 import WhyChooseUs from './components/WhyChooseUs.jsx'
 
@@ -16,6 +17,7 @@ export default function App() {
       <main id="main" tabIndex={-1} className="focus:outline-none">
         <Hero />
         <Destinations />
+        <PhotoBand />
         <WhyChooseUs />
         <HowItWorks />
         <Packages />
