@@ -28,6 +28,7 @@ export default function Testimonials() {
       id="testimonials"
       heading={testimonialsSection.heading}
       intro={testimonialsSection.subheading}
+      introLayout="below"
       tone="dark"
       spacing="loose"
       className="bg-olive"

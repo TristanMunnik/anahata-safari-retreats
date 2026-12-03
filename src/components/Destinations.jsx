@@ -11,7 +11,7 @@ function DestinationCard({ destination }) {
   return (
     <article
       aria-labelledby={`${destination.id}-name`}
-      className="group relative isolate flex aspect-4/5 flex-col justify-end overflow-hidden rounded-sm text-linen sm:aspect-3/4 md:aspect-4/5"
+      className="group relative isolate flex aspect-4/5 flex-col justify-end overflow-hidden rounded-sm text-linen sm:aspect-4/3 md:aspect-5/4"
     >
       <ResponsiveImage
         image={destination.image}

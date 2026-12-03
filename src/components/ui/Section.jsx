@@ -12,20 +12,31 @@ const toneClasses = {
   dark: { heading: 'text-linen', intro: 'text-sand/85' },
 }
 
-export default function Section({ id, heading, intro, spacing = 'default', tone = 'light', className = '', children }) {
+// `introLayout`: 'beside' puts a long intro next to the heading on wide screens, and 'below' suits a short line.
+export default function Section({
+  id,
+  heading,
+  intro,
+  introLayout = 'beside',
+  spacing = 'default',
+  tone = 'light',
+  className = '',
+  children,
+}) {
   const headingId = `${id}-heading`
   const colors = toneClasses[tone]
+  const beside = intro && introLayout === 'beside'
 
   return (
     <section id={id} aria-labelledby={headingId} className={`px-4 sm:px-6 ${spacingClasses[spacing]} ${className}`}>
       <div className="mx-auto max-w-6xl">
         <header
-          className={`mb-12 max-w-3xl md:mb-16 ${intro ? 'md:grid md:max-w-none md:grid-cols-[1fr_1.3fr] md:items-end md:gap-16' : ''}`}
+          className={`mb-12 max-w-3xl md:mb-16 ${beside ? 'md:grid md:max-w-none md:grid-cols-[1fr_1.3fr] md:items-end md:gap-16' : ''}`}
         >
           <h2 id={headingId} className={`text-4xl font-semibold leading-tight md:text-6xl ${colors.heading}`}>
             {heading}
           </h2>
-          {intro && <p className={`mt-6 text-lg leading-relaxed md:mt-0 ${colors.intro}`}>{intro}</p>}
+          {intro && <p className={`mt-6 text-lg leading-relaxed ${beside ? 'md:mt-0' : ''} ${colors.intro}`}>{intro}</p>}
         </header>
         {children}
       </div>

@@ -47,9 +47,12 @@ export default function Packages() {
             <article
               key={pkg.id}
               aria-labelledby={`${pkg.id}-package-name`}
-              className={`rounded-sm p-6 sm:p-10 ${style.card}`}
+              className={`relative rounded-sm p-6 sm:p-10 ${style.card}`}
             >
-              {pkg.badge && <p className="mb-3 text-sm font-medium text-ochre">{pkg.badge}</p>}
+              {/* Pinned to the corner so both package titles line up. */}
+              {pkg.badge && (
+                <p className="mb-3 text-sm font-medium text-ochre sm:absolute sm:right-10 sm:top-10 sm:mb-0">{pkg.badge}</p>
+              )}
               <h3 id={`${pkg.id}-package-name`} className="text-3xl font-semibold md:text-4xl">
                 {pkg.name}
               </h3>
