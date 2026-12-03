@@ -128,9 +128,32 @@ async function saveFavicons() {
   console.log('favicons saved')
 }
 
+// The link-preview image (Open Graph) shown when the site is shared on WhatsApp, iMessage, LinkedIn and so on:
+// the free-licensed hero photo at the standard 1200×630, slightly darkened, with the white script logo on it.
+// JPEG, because every link-preview app supports it. Built from free-licensed images only, so it's committed.
+async function saveLinkPreview() {
+  const width = 1200
+  const height = 630
+  const logoWidth = 560
+  const logo = await sharp(path.join(OUTPUT_DIR, 'logo-script-light-900.webp')).resize(logoWidth).toBuffer()
+  const { height: logoHeight } = await sharp(logo).metadata()
+  const shade = Buffer.from(`<svg width="${width}" height="${height}"><rect width="100%" height="100%" fill="#2e2620" fill-opacity="0.45"/></svg>`)
+
+  await sharp(path.join(SOURCE_DIR, 'unsplash-acacia-dawn-catherine-merlin.jpg'))
+    .resize(width, height, { fit: 'cover', position: 'centre' })
+    .composite([
+      { input: shade, top: 0, left: 0 },
+      { input: logo, top: Math.round((height - logoHeight) / 2), left: Math.round((width - logoWidth) / 2) },
+    ])
+    .jpeg({ quality: 82, mozjpeg: true })
+    .toFile(path.join(OUTPUT_DIR, 'og-image.jpg'))
+  console.log('link preview saved')
+}
+
 await mkdir(OUTPUT_DIR, { recursive: true })
 for (const photo of [...photos, logo]) {
   await savePhoto(photo)
 }
 await saveTransparentLogos()
 await saveFavicons()
+await saveLinkPreview()
