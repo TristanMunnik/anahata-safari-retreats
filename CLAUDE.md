@@ -26,8 +26,9 @@ Run test, lint and build before calling anything done.
   - The header is `fixed` and the same size at all times. Phones: one 5rem bar (logo and menu button).
     Desktop: a 7rem centered logo row plus a 3.5rem links row.
   - It starts transparent (white logo and links) and fades to solid cream (dark logo) gradually as the visitor scrolls
-    through the first part of the hero (`navSolidity` and `FADE_PORTION` in `src/utils/navProgress.js`), blurring what passes
-    behind it, so it's solid before the hero headline scrolls under it. Links switch to dark at the halfway point. The open
+    until the hero headline reaches it (`navSolidity` in `src/utils/navProgress.js`, distance measured from the real
+    layout), blurring what passes behind it. Links stay white with a soft shadow until 75% solid (`DARK_TEXT_FROM`),
+    then turn dark. The open
     phone menu is always solid. Scroll is read with `useSyncExternalStore`, not state set inside an effect.
   - `--header-height` in `index.css` must match the nav's rows. The full-screen hero pads its content by it,
     and anchor jumps stop short by it.
