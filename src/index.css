@@ -38,9 +38,12 @@
     }
   }
 
+  /* scroll-padding-top tells the browser the top of the window is covered by the fixed header. Anchor jumps
+     and keyboard focus scrolling both stop below it, so nothing lands hidden underneath (WCAG 2.4.11). */
   html {
     @apply no-scrollbar;
     scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-height) + 1rem);
   }
 
   /* Stop the page behind an open destination dialog from scrolling. */
@@ -68,15 +71,6 @@
   h2,
   h3 {
     @apply font-serif;
-  }
-
-  /* Keeps section headings visible below the fixed header after an anchor jump, with a little breathing room. */
-  section[id] {
-    scroll-margin-top: calc(var(--header-height) + 1rem);
-  }
-  /* The logo links to #top, the hero, which starts at the very top of the page (under the header). */
-  #top {
-    scroll-margin-top: var(--header-height);
   }
 
   :focus-visible {
