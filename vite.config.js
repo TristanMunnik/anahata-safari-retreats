@@ -27,8 +27,32 @@ function linkPreviewUrl(mode) {
   }
 }
 
+// Fonts are only discovered once the CSS has been read, so the hero headline first paints in a fallback font and
+// then reflows when the real font arrives (a layout shift). Preloading the headline font starts its download
+// alongside the CSS, which removed the shift (Lighthouse CLS 0.029 → 0). Only that one file is preloaded:
+// preloading Inter too measured no better and competes with the JavaScript for bandwidth. The file name includes
+// a content hash (e.g. cormorant-garamond-latin-wght-normal-CUoBjw-S.woff2), so the preload tag is added at build
+// time with the real name.
+const PRELOAD_FONTS = /cormorant-garamond-latin-wght-normal-[\w-]+\.woff2$/
+
+function preloadFonts() {
+  return {
+    name: 'preload-fonts',
+    transformIndexHtml(html, ctx) {
+      if (!ctx.bundle) return html
+      return Object.keys(ctx.bundle)
+        .filter((fileName) => PRELOAD_FONTS.test(fileName))
+        .map((fileName) => ({
+          tag: 'link',
+          attrs: { rel: 'preload', href: `/${fileName}`, as: 'font', type: 'font/woff2', crossorigin: '' },
+          injectTo: 'head-prepend',
+        }))
+    },
+  }
+}
+
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), tailwindcss(), linkPreviewUrl(mode)],
+  plugins: [react(), tailwindcss(), linkPreviewUrl(mode), preloadFonts()],
   test: {
     environment: 'jsdom',
     globals: true,
