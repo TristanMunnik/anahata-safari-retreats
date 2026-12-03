@@ -1,0 +1,9 @@
+# Build settings, used when Netlify builds the site from Git. For drag-and-drop deploys (Netlify Drop) you build
+# locally with `npm run build` and upload the dist folder instead. Response headers live in public/_headers,
+# because that file is copied into dist and works for both kinds of deploy.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
