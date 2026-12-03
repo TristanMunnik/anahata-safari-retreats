@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { destinations } from '../data/content.js'
 import Destinations from './Destinations.jsx'
@@ -46,6 +46,20 @@ describe('Destinations', () => {
 
     expect(queryKenyaDialog()).toBeNull()
     expect(getExploreKenya()).toHaveFocus()
+  })
+
+  it('closes on a backdrop click but not on a click inside the dialog box', async () => {
+    const user = userEvent.setup()
+    render(<Destinations />)
+    await user.click(getExploreKenya())
+    const dialog = queryKenyaDialog()
+
+    // jsdom lays everything out as a 0×0 box at the origin, so (0, 0) is "inside" and (500, 500) is outside.
+    fireEvent.click(dialog, { clientX: 0, clientY: 0 })
+    expect(queryKenyaDialog()).toBeInTheDocument()
+
+    fireEvent.click(dialog, { clientX: 500, clientY: 500 })
+    expect(queryKenyaDialog()).toBeNull()
   })
 
   it('closes with Escape and returns focus to the Explore button', async () => {

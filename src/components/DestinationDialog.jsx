@@ -8,10 +8,17 @@ import ResponsiveImage from './ui/ResponsiveImage.jsx'
 export default function DestinationDialog({ destination, ref, onClose }) {
   const headingId = `${destination.id}-dialog-heading`
 
-  // A click directly on the <dialog> element means the click landed on the dimmed backdrop,
-  // because the inner wrapper covers the whole dialog box.
+  // Close only when the click is outside the dialog box (on the dimmed backdrop). Checking the click
+  // position, not just event.target, means clicking the dialog's scrollbar, or dragging a text
+  // selection out of the dialog, doesn't close it by accident. Keyboard "clicks" (Enter or Space on a
+  // button) report 0,0 and their target is never the dialog itself, so they're ignored too.
   const closeOnBackdropClick = (event) => {
-    if (event.target === event.currentTarget) event.currentTarget.close()
+    const dialog = event.currentTarget
+    if (event.target !== dialog) return
+    const box = dialog.getBoundingClientRect()
+    const outside =
+      event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom
+    if (outside) dialog.close()
   }
 
   return (
