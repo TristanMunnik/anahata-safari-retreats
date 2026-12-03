@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Menu, X } from 'lucide-react'
 import { navLinks, site } from '../data/content.js'
-import { DARK_TEXT_FROM, navSolidity } from '../utils/navProgress.js'
+import { DARK_TEXT_FROM, FADE_PORTION, MAX_BLUR_PX, navSolidity } from '../utils/navProgress.js'
 import CtaButton from './ui/CtaButton.jsx'
 import ResponsiveImage from './ui/ResponsiveImage.jsx'
 
@@ -27,16 +27,16 @@ function readSolidity() {
   const hero = document.getElementById('top')
   if (!hero) return 1
   const scrolled = -hero.getBoundingClientRect().top
-  return navSolidity(scrolled, hero.offsetHeight - headerHeightPx())
+  return navSolidity(scrolled, (hero.offsetHeight - headerHeightPx()) * FADE_PORTION)
 }
 
 // Layout (the same size at all times, fixed to the top so it can sit over the hero photo):
 // - Phones: one 5rem bar with the logo and a menu button.
 // - Desktop (lg+): a 7rem centered logo row plus a 3.5rem links row.
 // These heights must match --header-height in index.css.
-// At the very top it's transparent with a white logo and links. As the visitor scrolls through the hero, the
-// cream background fades in and the logos cross-fade, reaching fully solid when the hero has scrolled behind
-// the nav. The links switch to dark halfway, once the background is light enough for dark text. The open phone
+// At the very top it's transparent with a white logo and links. As soon as the visitor scrolls, the cream
+// background fades in, what's behind the nav blurs, and the logos cross-fade, reaching fully solid over the first
+// part of the hero (FADE_PORTION). The links switch to dark halfway, once the background is light enough for dark text. The open phone
 // menu is always fully solid.
 export default function Nav() {
   const [isOpen, setIsOpen] = useState(false)
@@ -82,6 +82,8 @@ export default function Nav() {
       style={{
         backgroundColor: `color-mix(in srgb, var(--color-cream) ${percent}, transparent)`,
         borderColor: `color-mix(in srgb, var(--color-bark) ${solidity * 10}%, transparent)`,
+        backdropFilter: `blur(${solidity * MAX_BLUR_PX}px)`,
+        WebkitBackdropFilter: `blur(${solidity * MAX_BLUR_PX}px)`,
       }}
     >
       <a

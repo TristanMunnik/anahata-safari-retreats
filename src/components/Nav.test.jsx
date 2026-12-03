@@ -8,7 +8,7 @@ const queryMobileMenu = () => screen.queryByRole('navigation', { name: 'Mobile' 
 const solidity = () => Number(document.getElementById('site-header').dataset.solidity)
 
 // jsdom has no layout, so a stand-in 800px hero reports how far it has scrolled up the screen. (jsdom also has no
-// CSS variables, so the header height reads as 0 and the fade runs over the hero's full 800px.) It's removed
+// CSS variables, so the header height reads as 0 and the fade runs over FADE_PORTION of the 800px hero: 280px.) It's removed
 // after every test (even a failing one), so it can't leak into the next test.
 afterEach(() => {
   document.getElementById('top')?.remove()
@@ -45,13 +45,16 @@ describe('Nav', () => {
     const { scrollBy } = renderWithHero()
     expect(solidity()).toBe(0)
 
-    scrollBy(40) // the moment scrolling starts, it begins to fill in
-    expect(solidity()).toBe(0.05)
+    scrollBy(28) // the moment scrolling starts, it begins to fill in
+    expect(solidity()).toBe(0.1)
 
-    scrollBy(400) // halfway through the hero
+    scrollBy(140) // halfway through the fade
     expect(solidity()).toBe(0.5)
 
-    scrollBy(900) // the hero has scrolled behind the nav
+    scrollBy(280) // the fade is complete, well before the hero has scrolled away
+    expect(solidity()).toBe(1)
+
+    scrollBy(900) // further down the page it stays solid
     expect(solidity()).toBe(1)
 
     scrollBy(0) // back at the top
