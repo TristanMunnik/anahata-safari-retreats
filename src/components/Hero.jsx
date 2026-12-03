@@ -26,7 +26,7 @@ export default function Hero() {
           <h1 id="hero-heading" className="text-5xl font-semibold leading-[1.02] text-linen sm:text-6xl lg:text-7xl">
             {hero.heading}
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-sand/90 md:text-xl">{hero.subheading}</p>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-sand md:text-xl">{hero.subheading}</p>
           <div className="mt-10">
             <CtaButton />
           </div>

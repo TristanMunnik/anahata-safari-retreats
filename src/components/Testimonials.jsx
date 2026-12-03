@@ -3,7 +3,7 @@ import Section from './ui/Section.jsx'
 
 function Testimonial({ testimonial, featured = false }) {
   return (
-    <figure className={featured ? 'md:col-span-2' : ''}>
+    <figure>
       {/* A typographic opening quote mark, decorative only. */}
       <span className="block font-serif text-7xl leading-none text-ochre" aria-hidden="true">
         “
@@ -33,12 +33,17 @@ export default function Testimonials() {
       spacing="loose"
       className="bg-olive"
     >
-      <div className="grid gap-14 md:grid-cols-2 md:gap-x-16">
-        <Testimonial testimonial={featured} featured />
+      {/* A list, so screen readers announce "list, 3 items" and can jump between testimonials. */}
+      <ul className="grid gap-14 md:grid-cols-2 md:gap-x-16">
+        <li className="md:col-span-2">
+          <Testimonial testimonial={featured} featured />
+        </li>
         {others.map((testimonial) => (
-          <Testimonial key={testimonial.name} testimonial={testimonial} />
+          <li key={testimonial.name}>
+            <Testimonial testimonial={testimonial} />
+          </li>
         ))}
-      </div>
+      </ul>
     </Section>
   )
 }

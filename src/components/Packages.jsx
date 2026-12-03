@@ -53,7 +53,11 @@ export default function Packages() {
               {pkg.badge && (
                 <p className="mb-3 text-sm font-medium text-ochre sm:absolute sm:right-10 sm:top-10 sm:mb-0">{pkg.badge}</p>
               )}
-              <h3 id={`${pkg.id}-package-name`} className="text-3xl font-semibold md:text-4xl">
+              {/* Right padding keeps a long title clear of the corner badge. */}
+              <h3
+                id={`${pkg.id}-package-name`}
+                className={`text-3xl font-semibold md:text-4xl ${pkg.badge ? 'sm:pr-32' : ''}`}
+              >
                 {pkg.name}
               </h3>
               <p className={`mt-2 text-lg ${style.subtitle}`}>{pkg.subtitle}</p>
